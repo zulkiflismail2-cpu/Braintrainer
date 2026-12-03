@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A1A">
+  <meta name="description" content="Brain Trainer Blog — science-backed articles on memory, attention, mental math, and vocabulary improvement.">
+  <link rel="canonical" href="https://braintrainer.pages.dev/blog/">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap">
+  <title>Blog — Brain Trainer</title>
+  <script>(function(){try{const t=localStorage.getItem('braintrainer-theme')||'system';const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0D0A1A;--bg2:#13102A;--surface:#1C1833;--border:rgba(255,255,255,0.08);--text:#F0EBF8;--muted:#7A6B96;--faint:#4B3D6E;--primary:#7C3AED;--primary-l:#A855F7;--accent:#F59E0B;}
+    [data-theme="light"]{--bg:#F8F7FF;--bg2:#EEECFB;--surface:#FFFFFF;--border:rgba(0,0,0,0.08);--text:#1A1632;--muted:#6B5E8A;--faint:#9488B4;}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;}
+    .nav{position:sticky;top:0;z-index:100;height:60px;background:rgba(13,10,26,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;justify-content:space-between;gap:16px;}
+    [data-theme="light"] .nav{background:rgba(248,247,255,0.96);}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#5B21B6,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:15px;}
+    .nav-logo-text{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:var(--text);}
+    .nav-actions{display:flex;gap:8px;}
+    .icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .15s;text-decoration:none;}
+    .icon-btn:hover{background:rgba(124,58,237,0.1);color:var(--text);}
+
+    .hero{background:linear-gradient(135deg,#2D0A6B,#5B21B6,#7C3AED);padding:60px 24px 48px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:40px 40px;}
+    .hero__inner{position:relative;z-index:1;}
+    .hero__eyebrow{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:5px 16px;border-radius:999px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);font-size:11px;font-weight:700;color:rgba(255,255,255,0.9);letter-spacing:.1em;text-transform:uppercase;}
+    .hero__title{font-family:'Nunito',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:white;margin-bottom:12px;}
+    .hero__sub{font-size:16px;color:rgba(255,255,255,0.75);max-width:50ch;margin:0 auto;}
+
+    .page{max-width:1100px;margin:0 auto;padding:48px 20px 80px;}
+    .filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;}
+    .filter-btn{padding:7px 18px;border-radius:999px;font-size:13px;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--border);cursor:pointer;font-family:'Nunito',sans-serif;transition:all .15s;}
+    .filter-btn:hover,.filter-btn.active{color:var(--primary-l);background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.25);}
+
+    .articles-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+    @media(min-width:640px){.articles-grid{grid-template-columns:repeat(2,1fr);}}
+    @media(min-width:1024px){.articles-grid{grid-template-columns:repeat(3,1fr);}}
+
+    .article-card{background:var(--surface);border:1.5px solid var(--border);border-radius:20px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s;}
+    .article-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.3);border-color:rgba(124,58,237,.3);}
+    .article-card__banner{height:120px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;position:relative;overflow:hidden;}
+    .article-card__banner::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:20px 20px;}
+    .article-card__banner span{position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4));}
+    .article-card__body{padding:20px;flex:1;display:flex;flex-direction:column;gap:10px;}
+    .article-card__cat{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:999px;display:inline-flex;width:fit-content;}
+    .article-card__title{font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:var(--text);line-height:1.4;}
+    .article-card__desc{font-size:13px;color:var(--muted);line-height:1.55;flex:1;}
+    .article-card__meta{font-size:11px;color:var(--faint);display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);margin-top:auto;}
+    .article-card__read{font-size:12px;font-weight:700;color:var(--primary-l);margin-left:auto;text-decoration:none;}
+
+    .footer{text-align:center;padding:32px 20px;border-top:1px solid var(--border);color:var(--faint);font-size:13px;}
+    .footer a{color:var(--muted);text-decoration:none;}
+    .footer a:hover{color:var(--primary-l);}
+  </style>
+  <meta property="og:image" content="https://braintrainer.pages.dev/assets/images/og-home.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://braintrainer.pages.dev/assets/images/og-home.png">
+</head>
+<body>
+<nav class="nav">
+  <a href="../index.html" class="nav-logo"><div class="nav-logo-icon">🧠</div><span class="nav-logo-text">Brain Trainer</span></a>
+  <div class="nav-actions">
+    <button class="icon-btn" id="theme-btn" title="Toggle theme">☀️</button>
+    <a class="icon-btn" href="../games/index.html" title="Games">🎮</a>
+    <a class="icon-btn" href="../profile/index.html" title="Profile">👤</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero__inner">
+    <div class="hero__eyebrow">📖 Brain Trainer Blog</div>
+    <h1 class="hero__title">Science-Backed Brain Tips</h1>
+    <p class="hero__sub">Research-based articles on memory, focus, mental math, and vocabulary — written to help you train smarter.</p>
+  </div>
+</div>
+
+<div class="page">
+  <div class="filter-bar">
+    <button class="filter-btn active" data-filter="all">All Articles</button>
+    <button class="filter-btn" data-filter="memory">🧠 Memory</button>
+    <button class="filter-btn" data-filter="math">➕ Math</button>
+    <button class="filter-btn" data-filter="attention">🎯 Attention</button>
+    <button class="filter-btn" data-filter="vocabulary">📚 Vocabulary</button>
+    <button class="filter-btn" data-filter="science">🔬 Science</button>
+  </div>
+
+  <div class="articles-grid" id="articles-grid">
+    <a href="improve-memory.html" class="article-card" data-cat="memory">
+      <div class="article-card__banner" style="background:linear-gradient(135deg,#3B0764,#7C3AED)"><span>🧠</span></div>
+      <div class="article-card__body">
+        <span class="article-card__cat" style="background:rgba(124,58,237,.15);color:#C084FC;">Memory</span>
+        <div class="article-card__title">10 Proven Ways to Improve Your Memory</div>
+        <div class="article-card__desc">Evidence-based techniques from cognitive science that actually work — from spaced repetition to the method of loci.</div>
+        <div class="article-card__meta">⏱ 8 min read <span class="article-card__read">Read →</span></div>
+      </div>
+    </a>
+
+    <a href="brain-training-benefits.html" class="article-card" data-cat="science">
+      <div class="article-card__banner" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6)"><span>💡</span></div>
+      <div class="article-card__body">
+        <span class="article-card__cat" style="background:rgba(59,130,246,.15);color:#60A5FA;">Science</span>
+        <div class="article-card__title">The Real Benefits of Daily Brain Training</div>
+        <div class="article-card__desc">What actually happens to your brain when you train consistently? The research might surprise you.</div>
+        <div class="article-card__meta">⏱ 7 min read <span class="article-card__read">Read →</span></div>
+      </div>
+    </a>
+
+    <a href="mental-math-tips.html" class="article-card" data-cat="math">
+      <div class="article-card__banner" style="background:linear-gradient(135deg,#064E3B,#059669)"><span>🔢</span></div>
+      <div class="article-card__body">
+        <span class="article-card__cat" style="background:rgba(5,150,105,.15);color:#34D399;">Math</span>
+        <div class="article-card__title">5 Mental Math Tricks Everyone Should Know</div>
+        <div class="article-card__desc">Simple techniques to calculate quickly in your head — useful every single day, with or without a calculator.</div>
+        <div class="article-card__meta">⏱ 4 min read <span class="article-card__read">Read →</span></div>
+      </div>
+    </a>
+
+    <a href="vocabulary-improvement.html" class="article-card" data-cat="vocabulary">
+      <div class="article-card__banner" style="background:linear-gradient(135deg,#4C1D95,#9333EA)"><span>📚</span></div>
+      <div class="article-card__body">
+        <span class="article-card__cat" style="background:rgba(147,51,234,.15);color:#D8B4FE;">Vocabulary</span>
+        <div class="article-card__title">How to Build a Richer Vocabulary</div>
+        <div class="article-card__desc">Proven strategies for learning new words and making them permanently part of how you think and speak.</div>
+        <div class="article-card__meta">⏱ 5 min read <span class="article-card__read">Read →</span></div>
+      </div>
+    </a>
+
+    <a href="improve-attention.html" class="article-card" data-cat="attention">
+      <div class="article-card__banner" style="background:linear-gradient(135deg,#022C22,#059669)"><span>🎯</span></div>
+      <div class="article-card__body">
+        <span class="article-card__cat" style="background:rgba(5,150,105,.15);color:#34D399;">Attention</span>
+        <div class="article-card__title">7 Ways to Improve Your Attention and Focus</div>
+        <div class="article-card__desc">Science-backed strategies to sharpen concentration, reduce distractibility, and sustain deep focus.</div>
+        <div class="article-card__meta">⏱ 5 min read <span class="article-card__read">Read →</span></div>
+      </div>
+    </a>
+
+    <!-- Benefits articles -->
+    <a href="../benefits/memory-benefits.html" class="article-card" data-cat="memory science">
+      <div class="article-card__banner" style="background:linear-gradient(135deg,#3B0764,#7C3AED)"><span>🔬</span></div>
+      <div class="article-card__body">
+        <span class="article-card__cat" style="background:rgba(124,58,237,.15);color:#C084FC;">Memory · Science</span>
+        <div class="article-card__title">Memory Training Benefits — Deep Dive</div>
+        <div class="article-card__desc">How regular memory exercises improve working memory, learning ability, and cognitive reserve.</div>
+        <div class="article-card__meta">⏱ 6 min read <span class="article-card__read">Read →</span></div>
+      </div>
+    </a>
+  </div>
+</div>
+
+
+  <!-- Advertisement -->
+  <div style="text-align:center;padding:20px 0 8px;background:var(--bg-surface,#13102A);border-top:1px solid rgba(255,255,255,0.06)">
+    <div style="font-size:10px;color:#4B3D6E;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Advertisement</div>
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:728px;height:90px;max-width:calc(100vw - 32px)"
+         data-ad-client="ca-pub-YOUR_PUB_ID"
+         data-ad-slot="YOUR_SLOT_BANNER"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>
+  </div>
+
+<footer class="footer">
+  <p>© 2025 <a href="../index.html">Brain Trainer</a> · <a href="../privacy-policy.html">Privacy</a> · <a href="../index.html#games">Play Free</a></p>
+</footer>
+
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('theme-btn').addEventListener('click', function() {
+    if(window.ThemeManager) ThemeManager.toggle();
+  });
+  // Filter
+  document.querySelectorAll('.filter-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      document.querySelectorAll('.article-card').forEach(function(card) {
+        if (filter === 'all' || (card.dataset.cat||'').includes(filter)) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    });
+  });
+});
+</script>
+
+  <script src="../assets/js/cookie-consent.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A1A">
+  <meta name="description" content="Contact Brain Trainer — get in touch with feedback, bug reports, or partnership enquiries.">
+  <meta property="og:image" content="https://braintrainer.pages.dev/assets/images/og-home.png">
+  <link rel="canonical" href="https://braintrainer.pages.dev/contact.html">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap">
+  <title>Contact — Brain Trainer</title>
+  <script>(function(){try{const t=localStorage.getItem('braintrainer-theme')||'system';const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0D0A1A;--surface:#1C1833;--border:rgba(255,255,255,0.08);--text:#F0EBF8;--muted:#7A6B96;--faint:#4B3D6E;--primary:#7C3AED;--primary-l:#A855F7;--success:#10B981;}
+    [data-theme="light"]{--bg:#F8F7FF;--surface:#FFFFFF;--border:rgba(0,0,0,0.08);--text:#1A1632;--muted:#6B5E8A;--faint:#9488B4;}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;}
+    .nav{position:sticky;top:0;z-index:100;height:60px;background:rgba(13,10,26,0.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;justify-content:space-between;}
+    [data-theme="light"] .nav{background:rgba(248,247,255,0.96);}
+    .nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+    .nav-logo-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,#5B21B6,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:15px;}
+    .nav-logo-text{font-family:'Nunito',sans-serif;font-weight:900;font-size:16px;color:var(--text);}
+    .icon-btn{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .15s;text-decoration:none;}
+    .icon-btn:hover{background:rgba(124,58,237,0.1);color:var(--text);}
+    .hero{background:linear-gradient(135deg,#2D0A6B,#5B21B6);padding:60px 24px 48px;text-align:center;position:relative;overflow:hidden;}
+    .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px);background-size:40px 40px;}
+    .hero__inner{position:relative;z-index:1;}
+    .hero h1{font-family:'Nunito',sans-serif;font-size:clamp(2rem,5vw,3rem);font-weight:900;color:white;margin-bottom:10px;}
+    .hero p{font-size:15px;color:rgba(255,255,255,0.75);}
+    .page{max-width:680px;margin:0 auto;padding:48px 20px 80px;}
+    .contact-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+    @media(min-width:640px){.contact-grid{grid-template-columns:1fr 1fr;}}
+    .contact-method{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:24px;text-align:center;}
+    .contact-method__icon{font-size:2.5rem;margin-bottom:12px;}
+    .contact-method__title{font-family:'Nunito',sans-serif;font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px;}
+    .contact-method__desc{font-size:13px;color:var(--muted);line-height:1.55;margin-bottom:14px;}
+    .contact-method__link{display:inline-flex;align-items:center;gap:6px;padding:9px 20px;border-radius:10px;font-weight:700;font-size:13px;font-family:'Nunito',sans-serif;text-decoration:none;transition:opacity .15s;}
+    .contact-method__link:hover{opacity:.85;}
+    .form-section{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:32px;margin-top:32px;}
+    .form-section h2{font-family:'Nunito',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:6px;}
+    .form-section p{font-size:13px;color:var(--muted);margin-bottom:24px;}
+    .form-group{margin-bottom:16px;}
+    .form-label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+    .form-input,.form-textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;font-family:'Inter',sans-serif;transition:border-color .15s,box-shadow .15s;outline:none;resize:vertical;}
+    .form-input:focus,.form-textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(124,58,237,.15);}
+    .form-textarea{min-height:130px;}
+    .form-select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);color:var(--text);font-size:15px;font-family:'Inter',sans-serif;outline:none;cursor:pointer;}
+    .form-select:focus{border-color:var(--primary);}
+    .submit-btn{width:100%;padding:14px;border-radius:13px;border:none;cursor:pointer;background:linear-gradient(135deg,#7C3AED,#A855F7);color:white;font-weight:900;font-size:16px;font-family:'Nunito',sans-serif;box-shadow:0 4px 20px rgba(124,58,237,.4);transition:transform .15s,box-shadow .15s;margin-top:8px;}
+    .submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.5);}
+    .submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+    .success-msg{display:none;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:14px;padding:16px;text-align:center;color:var(--success);font-weight:700;font-size:15px;margin-top:16px;}
+    .success-msg.show{display:block;}
+    .error-msg{display:none;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);border-radius:14px;padding:14px;color:#F43F5E;font-size:14px;margin-top:12px;}
+    .error-msg.show{display:block;}
+    .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--muted);font-size:13px;font-weight:700;text-decoration:none;margin-bottom:24px;transition:color .15s;}
+    .back-link:hover{color:var(--text);}
+    .footer-simple{text-align:center;padding:32px 20px;border-top:1px solid var(--border);color:var(--faint);font-size:13px;}
+    .footer-simple a{color:var(--muted);text-decoration:none;}
+  </style>
+</head>
+<body>
+<nav class="nav">
+  <a href="index.html" class="nav-logo"><div class="nav-logo-icon">🧠</div><span class="nav-logo-text">Brain Trainer</span></a>
+  <div style="display:flex;gap:8px">
+    <button class="icon-btn" id="theme-btn" title="Toggle theme">☀️</button>
+    <a class="icon-btn" href="index.html" title="Home">🏠</a>
+  </div>
+</nav>
+<div class="hero"><div class="hero__inner">
+  <div style="font-size:3rem;margin-bottom:12px">✉️</div>
+  <h1>Get in Touch</h1>
+  <p>We're a small team — we read every message and respond within 48 hours.</p>
+</div></div>
+<div class="page">
+  <a href="index.html" class="back-link">← Back to Home</a>
+  <div class="contact-grid">
+    <div class="contact-method">
+      <div class="contact-method__icon">🐛</div>
+      <div class="contact-method__title">Report a Bug</div>
+      <div class="contact-method__desc">Found something broken? Tell us exactly what happened and which game or page.</div>
+      <a href="mailto:bugs@braintrainer.pages.dev?subject=Bug Report" class="contact-method__link" style="background:rgba(244,63,94,.15);color:#F87171">Report Bug →</a>
+    </div>
+    <div class="contact-method">
+      <div class="contact-method__icon">💡</div>
+      <div class="contact-method__title">Suggest a Feature</div>
+      <div class="contact-method__desc">Have an idea for a new game, feature, or improvement? We'd love to hear it.</div>
+      <a href="mailto:ideas@braintrainer.pages.dev?subject=Feature Idea" class="contact-method__link" style="background:rgba(245,158,11,.15);color:#FCD34D">Send Idea →</a>
+    </div>
+    <div class="contact-method">
+      <div class="contact-method__icon">🤝</div>
+      <div class="contact-method__title">Partnerships</div>
+      <div class="contact-method__desc">Schools, researchers, or businesses interested in partnering with Brain Trainer.</div>
+      <a href="mailto:hello@braintrainer.pages.dev?subject=Partnership" class="contact-method__link" style="background:rgba(16,185,129,.15);color:#34D399">Get in Touch →</a>
+    </div>
+    <div class="contact-method">
+      <div class="contact-method__icon">❓</div>
+      <div class="contact-method__title">Quick Answers</div>
+      <div class="contact-method__desc">Check the FAQ first — most common questions are answered there.</div>
+      <a href="faq.html" class="contact-method__link" style="background:rgba(124,58,237,.15);color:#C084FC">View FAQ →</a>
+    </div>
+  </div>
+
+  <div class="form-section">
+    <h2>Send Us a Message</h2>
+    <p>Fill in the form below and we'll get back to you. Replace <code>YOUR_FORM_ID</code> in the action with your <a href="https://formspree.io" target="_blank" rel="noopener" style="color:var(--primary-l)">Formspree</a> form ID to activate email delivery.</p>
+
+    <!-- ACTION: replace YOUR_FORM_ID with your Formspree ID e.g. xpwdkzgn -->
+    <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="name">Your Name</label>
+        <input class="form-input" id="name" name="name" type="text" placeholder="Jane Smith" required autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input class="form-input" id="email" name="email" type="email" placeholder="jane@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="subject">Subject</label>
+        <select class="form-select" id="subject" name="subject">
+          <option value="Bug Report">🐛 Bug Report</option>
+          <option value="Feature Request">💡 Feature Request</option>
+          <option value="General Feedback">💬 General Feedback</option>
+          <option value="Partnership">🤝 Partnership Enquiry</option>
+          <option value="Other">📧 Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="message">Message</label>
+        <textarea class="form-textarea" id="message" name="message" placeholder="Tell us what's on your mind…" required minlength="20"></textarea>
+      </div>
+      <input type="hidden" name="_subject" value="Brain Trainer Contact Form">
+      <input type="hidden" name="_next" value="https://braintrainer.pages.dev/contact.html?sent=true">
+      <button type="submit" class="submit-btn" id="submit-btn">📤 Send Message</button>
+      <div class="success-msg" id="success-msg">✅ Message sent! We'll reply within 48 hours.</div>
+      <div class="error-msg" id="error-msg">❌ Something went wrong. Please email us directly at <strong>hello@braintrainer.pages.dev</strong></div>
+    </form>
+  </div>
+</div>
+<footer class="footer-simple">
+  <p>© 2025 <a href="index.html">Brain Trainer</a> · <a href="privacy-policy.html">Privacy</a> · <a href="faq.html">FAQ</a></p>
+</footer>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/cookie-consent.js" defer></script>
+<script>
+document.getElementById('theme-btn').addEventListener('click',function(){if(window.ThemeManager)ThemeManager.toggle();});
+// Check for ?sent=true redirect from Formspree
+if(location.search.includes('sent=true')){document.getElementById('success-msg').classList.add('show');}
+// Handle form with Formspree
+const form=document.getElementById('contact-form');
+const btn=document.getElementById('submit-btn');
+form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const msg=document.getElementById('message').value.trim();
+  if(!name||!email||!msg){alert('Please fill in all fields.');return;}
+  if(msg.length<20){alert('Message must be at least 20 characters.');return;}
+  btn.disabled=true;btn.textContent='Sending…';
+  try{
+    const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+    if(res.ok){document.getElementById('success-msg').classList.add('show');form.reset();}
+    else{throw new Error('Server error');}
+  }catch(err){document.getElementById('error-msg').classList.add('show');}
+  btn.disabled=false;btn.textContent='📤 Send Message';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://braintrainer.pages.dev/sitemap.xml
+
+# Block direct access to manifest internals
+Disallow: /assets/audio/

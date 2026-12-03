@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A1A">
+  <meta name="description" content="About Brain Trainer — our mission to make free, science-backed brain training accessible to everyone, everywhere.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://braintrainer.pages.dev/about.html">
+  <meta property="og:title" content="About — Brain Trainer">
+  <meta property="og:description" content="Learn about our mission to make free brain training accessible to everyone.">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <title>About Us — Brain Trainer</title>
+  <script>(function(){try{const t=localStorage.getItem('braintrainer-theme')||'system';const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();</script>
+  <style>
+    .about-hero { background:linear-gradient(135deg, var(--color-primary-dark), var(--color-primary)); padding:var(--space-20) 0 var(--space-16); text-align:center; position:relative; overflow:hidden; }
+    .about-hero::after { content:''; position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.04) 1px,transparent 1px); background-size:50px 50px; }
+    .about-hero__content { position:relative; z-index:1; }
+    .value-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:var(--radius-2xl); padding:var(--space-6); display:flex; flex-direction:column; gap:var(--space-3); transition:transform var(--duration-base) var(--ease-spring),box-shadow var(--duration-base); }
+    .value-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); }
+    .value-card__icon { font-size:2.5rem; }
+    .value-card__title { font-family:var(--font-display); font-size:var(--text-xl); font-weight:700; color:var(--text-primary); }
+    .value-card__desc { font-size:var(--text-sm); color:var(--text-muted); line-height:var(--leading-relaxed); }
+    .team-card { background:var(--card-bg); border:1px solid var(--card-border); border-radius:var(--radius-2xl); padding:var(--space-6); text-align:center; }
+    .team-card__avatar { font-size:3rem; margin-bottom:var(--space-3); }
+    .team-card__name { font-family:var(--font-display); font-size:var(--text-lg); font-weight:700; color:var(--text-primary); }
+    .team-card__role { font-size:var(--text-sm); color:var(--text-muted); margin-top:4px; }
+    .stat-highlight { text-align:center; padding:var(--space-6); }
+    .stat-highlight__num { font-family:var(--font-display); font-size:clamp(2.5rem,6vw,4.5rem); font-weight:900; background:linear-gradient(135deg,var(--color-primary-light),var(--color-accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; }
+    .stat-highlight__label { font-size:var(--text-sm); color:var(--text-muted); font-weight:500; margin-top:var(--space-2); }
+  </style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Brain Trainer","url":"https://braintrainer.pages.dev","description":"Free brain training platform with memory, math, attention, and vocabulary games.","foundingDate":"2024","logo":"https://braintrainer.pages.dev/assets/icons/favicon/favicon.svg"}</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main navigation">
+  <div class="container nav__inner">
+    <a href="index.html" class="nav__logo"><div class="nav__logo-icon">🧠</div><span class="nav__logo-text">Brain Trainer</span></a>
+    <ul class="nav__links">
+      <li><a class="nav__link" href="index.html">Home</a></li>
+      <li><a class="nav__link" href="games/memory.html">Games</a></li>
+      <li><a class="nav__link" href="blog/improve-memory.html">Blog</a></li>
+      <li><a class="nav__link active" href="about.html">About</a></li>
+      <li><a class="nav__link" href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button class="btn--icon" data-search-trigger aria-label="Search">🔍</button>
+      <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀️</button>
+      <button class="nav__mobile-toggle" id="nav-mobile-toggle" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</nav>
+
+<div class="main-content">
+<main id="main-content">
+
+  <!-- Hero -->
+  <div class="about-hero">
+    <div class="container about-hero__content">
+      <div class="section-header__eyebrow" style="display:inline-flex;margin-bottom:var(--space-4)">🧠 Our Story</div>
+      <h1 style="color:white;font-size:clamp(2.5rem,6vw,4.5rem);margin-bottom:var(--space-4)">Built for Every Mind</h1>
+      <p style="color:rgba(255,255,255,0.75);font-size:clamp(var(--text-base),2.5vw,var(--text-xl));max-width:60ch;margin:0 auto">We believe brain training should be free, accessible, and genuinely enjoyable for everyone — from curious children to lifelong learners.</p>
+    </div>
+  </div>
+
+  <!-- Mission -->
+  <section class="section" style="background:var(--bg-surface)">
+    <div class="container">
+      <div style="max-width:720px;margin:0 auto;text-align:center">
+        <div class="section-header__eyebrow" style="display:inline-flex;margin-bottom:var(--space-4)">🎯 Our Mission</div>
+        <h2 style="margin-bottom:var(--space-5)">Democratising <span class="text-gradient">Cognitive Fitness</span></h2>
+        <p style="font-size:var(--text-lg);color:var(--text-secondary);line-height:var(--leading-relaxed);margin-bottom:var(--space-6)">Brain Trainer was founded on a simple belief: access to quality cognitive training should not depend on where you were born or how much money you have. Commercial brain training apps can cost tens of pounds per month, putting them out of reach for students, parents, and professionals in developing countries.</p>
+        <p style="font-size:var(--text-base);color:var(--text-secondary);line-height:var(--leading-relaxed)">We built Brain Trainer as a completely free, no-login, no-subscription platform. Everything runs in your browser. Your data stays on your device. No ads, no manipulation, no data selling — just pure, science-inspired brain training for everyone.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section" style="background:var(--bg-base)">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-header__title">Brain Trainer <span>by the Numbers</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--space-4)">
+        <div class="stat-highlight reveal"><div class="stat-highlight__num">4</div><div class="stat-highlight__label">Brain Training Games</div></div>
+        <div class="stat-highlight reveal" data-reveal-delay="100"><div class="stat-highlight__num">100%</div><div class="stat-highlight__label">Free Forever</div></div>
+        <div class="stat-highlight reveal" data-reveal-delay="200"><div class="stat-highlight__num">0</div><div class="stat-highlight__label">Sign-ups Required</div></div>
+        <div class="stat-highlight reveal" data-reveal-delay="300"><div class="stat-highlight__num">∞</div><div class="stat-highlight__label">Levels to Conquer</div></div>
+        <div class="stat-highlight reveal" data-reveal-delay="400"><div class="stat-highlight__num">5</div><div class="stat-highlight__label">Cognitive Skills Trained</div></div>
+        <div class="stat-highlight reveal" data-reveal-delay="500"><div class="stat-highlight__num">0</div><div class="stat-highlight__label">Ads, Ever</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section" style="background:var(--bg-surface)">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">💎 Our Values</div>
+        <h2 class="section-header__title">What We <span>Stand For</span></h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:var(--space-5)">
+        <div class="value-card reveal">
+          <div class="value-card__icon">🔓</div>
+          <div class="value-card__title">Radical Openness</div>
+          <div class="value-card__desc">No paywalls, no premium tiers, no hidden features. Everything is available to everyone from day one.</div>
+        </div>
+        <div class="value-card reveal" data-reveal-delay="80">
+          <div class="value-card__icon">🔒</div>
+          <div class="value-card__title">Privacy First</div>
+          <div class="value-card__desc">We collect zero data. Your game history, scores, and achievements live exclusively in your browser. We can't see them even if we wanted to.</div>
+        </div>
+        <div class="value-card reveal" data-reveal-delay="160">
+          <div class="value-card__icon">🔬</div>
+          <div class="value-card__title">Science-Informed</div>
+          <div class="value-card__desc">Our games are designed around established cognitive science principles targeting memory, attention, processing speed, and language.</div>
+        </div>
+        <div class="value-card reveal" data-reveal-delay="240">
+          <div class="value-card__icon">❤️</div>
+          <div class="value-card__title">Ethical Design</div>
+          <div class="value-card__desc">We motivate through genuine progress and positive feedback — not dark patterns, fake urgency, or manipulative notifications.</div>
+        </div>
+        <div class="value-card reveal" data-reveal-delay="320">
+          <div class="value-card__icon">♿</div>
+          <div class="value-card__title">For Everyone</div>
+          <div class="value-card__desc">WCAG 2.2 AA accessibility standards, full keyboard support, screen reader compatibility, and reduced motion options.</div>
+        </div>
+        <div class="value-card reveal" data-reveal-delay="400">
+          <div class="value-card__icon">🌍</div>
+          <div class="value-card__title">Global Reach</div>
+          <div class="value-card__desc">Optimised for users in India, Pakistan, and worldwide. Works on any device, any screen size, with or without a fast internet connection.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How Games Work -->
+  <section class="section" style="background:var(--bg-base)">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__eyebrow">🎮 The Science</div>
+        <h2 class="section-header__title">Why These <span>Four Games?</span></h2>
+        <p class="section-header__subtitle">Each game targets a specific, well-studied cognitive domain.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--space-5)">
+        <div style="background:var(--card-bg);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-2xl);padding:var(--space-6)" class="reveal">
+          <div style="font-size:2rem;margin-bottom:var(--space-3)">🧠</div>
+          <h3 style="margin-bottom:var(--space-2)">Memory Trainer</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted)">Targets <strong>working memory</strong> and <strong>visual-spatial recall</strong> — both closely linked to learning ability, academic performance, and everyday functioning.</p>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid rgba(37,99,235,0.2);border-radius:var(--radius-2xl);padding:var(--space-6)" class="reveal" data-reveal-delay="100">
+          <div style="font-size:2rem;margin-bottom:var(--space-3)">➕</div>
+          <h3 style="margin-bottom:var(--space-2)">Math Trainer</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted)">Trains <strong>processing speed</strong> and <strong>mental arithmetic</strong> — skills that improve decision-making speed, financial literacy, and cognitive agility.</p>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid rgba(5,150,105,0.2);border-radius:var(--radius-2xl);padding:var(--space-6)" class="reveal" data-reveal-delay="200">
+          <div style="font-size:2rem;margin-bottom:var(--space-3)">🚂</div>
+          <h3 style="margin-bottom:var(--space-2)">Attention Trainer</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted)">Develops <strong>selective attention</strong> and <strong>rapid decision-making</strong> — critical for staying focused in noisy environments and reacting quickly under pressure.</p>
+        </div>
+        <div style="background:var(--card-bg);border:1px solid rgba(124,58,237,0.15);border-radius:var(--radius-2xl);padding:var(--space-6)" class="reveal" data-reveal-delay="300">
+          <div style="font-size:2rem;margin-bottom:var(--space-3)">📚</div>
+          <h3 style="margin-bottom:var(--space-2)">Vocabulary Trainer</h3>
+          <p style="font-size:var(--text-sm);color:var(--text-muted)">Strengthens <strong>lexical retrieval</strong> and <strong>language processing</strong> — a proven proxy for general intelligence and a cornerstone of communication ability.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container cta-section__inner">
+      <div class="cta-section__content">
+        <h2 class="cta-section__title">Ready to Train?</h2>
+        <p class="cta-section__desc">Jump straight in — no account, no payment, no download. Just open a game and start.</p>
+      </div>
+      <div class="cta-section__actions">
+        <a href="games/memory.html" class="btn btn--white btn--xl">🚀 Start Training</a>
+        <a href="contact.html" class="btn btn--outline-white btn--lg">✉️ Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="index.html" class="footer__logo"><div class="footer__logo-icon">🧠</div><span class="footer__logo-text">Brain Trainer</span></a>
+        <p class="footer__description">Free brain training for everyone, everywhere.</p>
+      </div>
+      <div class="footer__col"><div class="footer__col-title">Games</div><nav class="footer__links"><a class="footer__link" href="games/memory.html">Memory Trainer</a><a class="footer__link" href="games/math.html">Math Trainer</a><a class="footer__link" href="games/attention.html">Attention Trainer</a><a class="footer__link" href="games/vocabulary.html">Vocabulary Trainer</a></nav></div>
+      <div class="footer__col"><div class="footer__col-title">Company</div><nav class="footer__links"><a class="footer__link" href="about.html">About</a><a class="footer__link" href="contact.html">Contact</a><a class="footer__link" href="privacy-policy.html">Privacy</a><a class="footer__link" href="terms-and-conditions.html">Terms</a></nav></div>
+      <div class="footer__col"><div class="footer__col-title">Explore</div><nav class="footer__links"><a class="footer__link" href="blog/improve-memory.html">Blog</a><a class="footer__link" href="faq.html">FAQ</a><a class="footer__link" href="leaderboard/index.html">Leaderboard</a><a class="footer__link" href="profile/index.html">My Profile</a></nav></div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copyright">© <span id="footer-year">2025</span> Brain Trainer. Free forever.</div>
+      <div class="footer__legal"><a href="privacy-policy.html">Privacy</a><a href="terms-and-conditions.html">Terms</a><a href="sitemap.xml">Sitemap</a></div>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/audio.js"></script>
+<script src="assets/js/achievements.js"></script>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById('footer-year').textContent=new Date().getFullYear();</script>
+</body>
+</html>

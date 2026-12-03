@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0A0812">
+  <meta name="description" content="Attention Trainer — Route colored trains to matching stations by toggling switches. Train your reaction speed and focus.">
+  <link rel="canonical" href="https://braintrainer.pages.dev/games/attention.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap">
+
+  <!-- Google AdSense — replace YOUR_PUB_ID with your actual publisher ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUB_ID" crossorigin="anonymous"></script> -->
+
+  <title>Attention Trainer — Brain Trainer</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0A0812;
+      --bg2:         #100D1C;
+      --surface:     rgba(22, 17, 40, 0.92);
+      --border:      rgba(255,255,255,0.1);
+      --text:        #F0EBF8;
+      --muted:       #7A6B96;
+      --primary:     #7C3AED;
+      --primary-l:   #A855F7;
+      --accent:      #F59E0B;
+      --success:     #10B981;
+      --danger:      #F43F5E;
+      --blue:        #3B82F6;
+      --cyan:        #06B6D4;
+
+      /* Station colors */
+      --st-red:      #F43F5E;
+      --st-blue:     #3B82F6;
+      --st-yellow:   #F59E0B;
+      --st-purple:   #A855F7;
+
+      /* Track colors */
+      --rail:        #4B3D6E;
+      --rail-hi:     #7C3AED;
+      --sleeper:     #2D2547;
+      --switch-off:  #F59E0B;
+      --switch-on:   #FB923C;
+      --grass-hi:    #0F1929;
+      --grass-lo:    #080B14;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: 'Nunito', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    canvas { display: block; width: 100%; height: 100%; }
+
+    /* ══ TOP HUD ══ */
+    #hud {
+      position: absolute; top: 0; left: 0; right: 0; height: 60px;
+      background: linear-gradient(180deg, rgba(10,8,18,0.98) 0%, transparent 100%);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; z-index: 30; pointer-events: none;
+      gap: 8px;
+    }
+    .hud-l, .hud-r { display: flex; align-items: center; gap: 8px; pointer-events: auto; }
+    .hud-pill {
+      background: rgba(22,17,40,0.9); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px; padding: 6px 14px;
+      font-size: 13px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: 6px;
+      backdrop-filter: blur(12px);
+      white-space: nowrap;
+    }
+    .hud-pill__icon { font-size: 15px; }
+    .hud-pill__val  { font-family: 'JetBrains Mono', monospace; font-size: 14px; }
+    .hud-pill--score { border-color: rgba(168,85,247,0.4); }
+    .hud-pill--lives { border-color: rgba(244,63,94,0.4); }
+    .hud-pill--level { border-color: rgba(245,158,11,0.4); }
+    .hud-btn {
+      background: rgba(22,17,40,0.9); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px; padding: 6px 16px; cursor: pointer;
+      font-size: 12px; font-weight: 700; color: var(--muted);
+      font-family: 'Nunito', sans-serif;
+      transition: color 0.15s, border-color 0.15s, background 0.15s;
+      backdrop-filter: blur(12px);
+    }
+    .hud-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.2); background: rgba(40,30,70,0.9); }
+    .hud-logo {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; pointer-events: auto;
+    }
+    .hud-logo__icon {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #5B21B6, #7C3AED);
+      display: flex; align-items: center; justify-content: center; font-size: 14px;
+    }
+    .hud-logo__text { font-weight: 900; font-size: 14px; color: var(--text); }
+    @media (max-width: 480px) { .hud-logo__text { display: none; } }
+
+    /* ══ BOTTOM INSTRUCTION ══ */
+    #footer-hint {
+      position: absolute; bottom: 12px; left: 0; right: 0;
+      text-align: center; pointer-events: none; z-index: 30;
+      font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .hint-highlight { color: var(--accent); }
+
+    /* ══ AD BANNER SPACE (top) ══ */
+    #ad-top {
+      position: absolute; top: 60px; left: 50%; transform: translateX(-50%);
+      z-index: 25; text-align: center; pointer-events: auto;
+      display: none; /* shown after game-over */
+    }
+    #ad-bottom {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      z-index: 25; background: rgba(10,8,18,0.95);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center; padding: 4px 0;
+      display: none;
+    }
+    .ad-label {
+      font-size: 10px; color: var(--muted); text-align: center;
+      letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px;
+    }
+
+    /* ══ OVERLAYS ══ */
+    .overlay {
+      position: absolute; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(12px);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .overlay.hidden { display: none; }
+
+    .panel {
+      background: rgba(22,17,40,0.98);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: clamp(24px,5vw,40px);
+      max-width: 440px; width: 100%;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(168,85,247,0.1);
+      text-align: center;
+    }
+
+    .panel__emoji { font-size: 3.5rem; margin-bottom: 12px; display: block; }
+
+    .panel h2 {
+      font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 900;
+      background: linear-gradient(135deg, var(--primary-l), var(--accent));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; margin-bottom: 10px;
+    }
+    .panel p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 10px; }
+    .panel p:last-of-type { margin-bottom: 0; }
+
+    /* Color legend */
+    .color-legend {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin: 16px 0;
+    }
+    .clr-chip {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 700; color: var(--text);
+      background: rgba(255,255,255,0.06); border-radius: 999px;
+      padding: 5px 12px;
+    }
+    .clr-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+
+    .how-steps {
+      display: flex; flex-direction: column; gap: 10px;
+      margin: 16px 0; text-align: left;
+    }
+    .how-step {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.04); border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .how-step__num {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-l));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: white; flex-shrink: 0;
+    }
+    .how-step__text { font-size: 13px; color: var(--muted); line-height: 1.4; }
+    .how-step__text strong { color: var(--text); }
+
+    .panel-btn {
+      display: block; width: 100%; padding: 14px;
+      border-radius: 14px; border: none; cursor: pointer;
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 16px;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      margin-top: 14px;
+    }
+    .panel-btn:hover { transform: translateY(-2px); }
+    .panel-btn:active { transform: translateY(0); }
+    .panel-btn--primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-l));
+      color: white; box-shadow: 0 4px 20px rgba(124,58,237,0.45);
+    }
+    .panel-btn--primary:hover { box-shadow: 0 8px 28px rgba(124,58,237,0.55); }
+    .panel-btn--danger  { background: linear-gradient(135deg, #BE123C, var(--danger)); color: white; }
+    .panel-btn--ghost   {
+      background: rgba(255,255,255,0.06); color: var(--muted);
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: none;
+    }
+
+    /* Game over stats */
+    .go-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px; margin: 16px 0;
+    }
+    .go-stat {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 14px;
+    }
+    .go-stat--hi { border-color: rgba(168,85,247,0.35); background: rgba(124,58,237,0.08); }
+    .go-stat__val { font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 900; color: var(--text); line-height: 1; }
+    .go-stat--hi .go-stat__val { color: var(--primary-l); }
+    .go-stat__lbl { font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .05em; }
+
+    .new-best-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
+      background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.4);
+      color: var(--accent); font-weight: 800; font-size: 13px;
+    }
+
+    /* Level up banner */
+    #level-up-banner {
+      position: absolute; top: 80px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--accent), #FBBF24);
+      color: #0A0812; padding: 10px 28px; border-radius: 999px;
+      font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px;
+      z-index: 40; pointer-events: none; opacity: 0;
+      box-shadow: 0 8px 24px rgba(245,158,11,0.4);
+      transition: opacity 0.3s;
+    }
+
+    /* Mobile route buttons */
+    #route-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 30; pointer-events: none;
+      opacity: 0.6; transition: opacity 0.3s;
+    }
+    .route-key {
+      background: rgba(22,17,40,0.8); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 8px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+      color: rgba(255,255,255,0.7); font-family: 'JetBrains Mono', monospace;
+    }
+  </style>
+  <meta property="og:image" content="https://braintrainer.pages.dev/assets/images/og-attention.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://braintrainer.pages.dev/assets/images/og-attention.png">
+</head>
+<body>
+
+<!-- Canvas -->
+<canvas id="gameCanvas"></canvas>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-l">
+    <a href="../index.html" class="hud-logo" aria-label="Back to Brain Trainer">
+      <div class="hud-logo__icon">🧠</div>
+      <span class="hud-logo__text">Brain Trainer</span>
+    </a>
+  </div>
+  <div class="hud-l" style="justify-content:center;flex:1">
+    <div class="hud-pill hud-pill--lives">
+      <span class="hud-pill__icon">❤️</span>
+      <span class="hud-pill__val" id="livesVal">❤️❤️❤️❤️❤️</span>
+    </div>
+    <div class="hud-pill hud-pill--score">
+      <span style="font-size:12px;color:var(--muted);font-weight:700">SCORE</span>
+      <span class="hud-pill__val" id="scoreVal">0</span>
+    </div>
+    <div class="hud-pill hud-pill--level">
+      <span style="font-size:12px;color:var(--muted);font-weight:700">LVL</span>
+      <span class="hud-pill__val" id="lvlVal">1</span>
+    </div>
+  </div>
+  <div class="hud-r">
+    <button class="hud-btn" id="btnSound">🔊</button>
+    <button class="hud-btn" id="btnPause">⏸ Pause</button>
+    <a href="../index.html" class="hud-btn">🏠</a>
+  </div>
+</div>
+
+<!-- Level-up Banner -->
+<div id="level-up-banner">⬆️ Level Up!</div>
+
+<!-- Footer hint -->
+<div id="footer-hint">
+  Tap the <span class="hint-highlight">⬡ yellow switches</span> to route trains to the matching colored stations!
+</div>
+
+<!-- Ad slots (hidden until game over) -->
+<div id="ad-bottom">
+  <div class="ad-label">Advertisement</div>
+  <!-- Replace with actual AdSense ad unit -->
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:728px;height:90px;max-width:100%"
+       data-ad-client="ca-pub-YOUR_PUB_ID"
+       data-ad-slot="YOUR_SLOT_ID"></ins>
+</div>
+
+<!-- ══ START SCREEN ══ -->
+<div id="startScreen" class="overlay">
+  <div class="panel">
+    <span class="panel__emoji">🚂</span>
+    <h2>Attention Trainer</h2>
+    <p>Route colored trains to the matching station by toggling the yellow switches. Train your reaction speed and focus!</p>
+    <div class="color-legend">
+      <div class="clr-chip"><div class="clr-dot" style="background:#F43F5E"></div>Red Station</div>
+      <div class="clr-chip"><div class="clr-dot" style="background:#3B82F6"></div>Blue Station</div>
+      <div class="clr-chip"><div class="clr-dot" style="background:#F59E0B"></div>Yellow Station</div>
+      <div class="clr-chip"><div class="clr-dot" style="background:#A855F7"></div>Purple Station</div>
+    </div>
+    <div class="how-steps">
+      <div class="how-step"><div class="how-step__num">1</div><div class="how-step__text">A <strong>colored train</strong> spawns from the corner and rolls toward the center switch.</div></div>
+      <div class="how-step"><div class="how-step__num">2</div><div class="how-step__text"><strong>Tap or click the yellow switch</strong> to toggle which station it routes to.</div></div>
+      <div class="how-step"><div class="how-step__num">3</div><div class="how-step__text">Match the train color to the station. Wrong station = <strong>lose a life</strong>.</div></div>
+      <div class="how-step"><div class="how-step__num">4</div><div class="how-step__text">More trains and spawners unlock as you <strong>level up</strong>.</div></div>
+    </div>
+    <p style="font-size:12px;opacity:.5;margin-top:8px">5 lives · Your scores saved locally · 100% free</p>
+    <button id="btnStart" class="panel-btn panel-btn--primary">🚀 Start Training</button>
+    <a href="../index.html" class="panel-btn panel-btn--ghost" style="margin-top:8px;display:block;text-decoration:none;color:var(--muted);padding:10px;font-size:14px;font-weight:700">← Back to Home</a>
+  </div>
+</div>
+
+<!-- ══ PAUSE SCREEN ══ -->
+<div id="pauseScreen" class="overlay hidden">
+  <div class="panel">
+    <span class="panel__emoji">⏸</span>
+    <h2>Paused</h2>
+    <p>Take a breath. Your score is saved.</p>
+    <button id="btnResume" class="panel-btn panel-btn--primary">▶ Resume</button>
+    <button id="btnQuit"   class="panel-btn panel-btn--ghost"  style="margin-top:8px">🏠 Quit to Home</button>
+  </div>
+</div>
+
+<!-- ══ GAME OVER SCREEN ══ -->
+<div id="gameOverScreen" class="overlay hidden">
+  <div class="panel">
+    <div id="newBestBadge" class="new-best-badge hidden">🏆 New Best Score!</div>
+    <span class="panel__emoji">🚉</span>
+    <h2>Session Complete</h2>
+    <div class="go-stats">
+      <div class="go-stat go-stat--hi">
+        <div class="go-stat__val" id="goScore">0</div>
+        <div class="go-stat__lbl">Final Score</div>
+      </div>
+      <div class="go-stat">
+        <div class="go-stat__val" id="goBest">0</div>
+        <div class="go-stat__lbl">Best Score</div>
+      </div>
+      <div class="go-stat">
+        <div class="go-stat__val" id="goLevel">1</div>
+        <div class="go-stat__lbl">Level Reached</div>
+      </div>
+      <div class="go-stat">
+        <div class="go-stat__val" id="goEnergy">0</div>
+        <div class="go-stat__lbl">⚡ Energy</div>
+      </div>
+    </div>
+    <p id="goFeedback" style="margin:8px 0 4px;font-size:15px;font-weight:700;color:var(--text)">Good focus!</p>
+    <!-- Ad inside panel after game over -->
+    <div id="go-ad" style="margin:12px 0;min-height:50px;background:rgba(255,255,255,0.03);border-radius:10px;border:1px solid rgba(255,255,255,0.05)">
+      <div class="ad-label" style="padding-top:8px">Advertisement</div>
+      <!-- Replace with actual AdSense ad unit -->
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:320px;height:50px;max-width:100%"
+           data-ad-client="ca-pub-YOUR_PUB_ID"
+           data-ad-slot="YOUR_SLOT_ID2"></ins>
+    </div>
+    <button id="btnRestart" class="panel-btn panel-btn--primary">🔄 Train Again</button>
+    <a href="../index.html" class="panel-btn panel-btn--ghost" style="margin-top:8px;display:block;text-decoration:none;color:var(--muted);padding:10px;font-size:14px;font-weight:700">🏠 Back to Home</a>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="../assets/js/storage.js"></script>
+
+<script>
+/**
+ * Attention Trainer — Brain Trainer
+ * Canvas-based train-switch routing game.
+ * Same core logic as focus_increaser.html, upgraded with:
+ *  - Dark galaxy visual theme
+ *  - 5 lives (Brain Trainer standard)
+ *  - Brain Trainer storage integration (scores saved to localStorage)
+ *  - Glowing neon tracks, animated stars, particle effects
+ */
+
+// ══════════════════════════════════════
+//   CONFIG
+// ══════════════════════════════════════
+const CONFIG = {
+  trainSpeedBase: 0.0058,
+  trainSpeedInc:  0.0007,
+  spawnBase:      190,
+  spawnDec:       16,
+  maxLives:       5,
+  colors: {
+    stations: {
+      red:    '#F43F5E',
+      blue:   '#3B82F6',
+      yellow: '#F59E0B',
+      purple: '#A855F7',
+    }
+  }
+};
+
+// ══════════════════════════════════════
+//   GAME STATE
+// ══════════════════════════════════════
+let state = {
+  screen:         'start',  // start | playing | paused | gameover
+  score:          0,
+  lives:          CONFIG.maxLives,
+  level:          1,
+  trains:         [],
+  particles:      [],
+  stars:          [],
+  lastSpawn:      0,
+  frames:         0,
+  soundEnabled:   true,
+  energy:         0,
+  sessionStart:   Date.now(),
+  totalCorrect:   0,
+  totalWrong:     0,
+  activeSpawners: ['sp_tl', 'sp_tr'],
+  highScore:      0,
+};
+
+// Load high score from Brain Trainer storage
+try {
+  const gs = Storage.getGameStats('attention');
+  state.highScore = gs.highScore || 0;
+} catch(e) {
+  state.highScore = parseInt(localStorage.getItem('bt-attention-hs') || '0');
+}
+
+// ══════════════════════════════════════
+//   AUDIO (Web Audio API)
+// ══════════════════════════════════════
+let audioCtx = null;
+
+function initAudio() {
+  try {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  } catch (e) { audioCtx = null; }
+}
+
+const Sounds = {
+  _play(freq, type, dur, gainVal) {
+    if (!state.soundEnabled || !audioCtx) return;
+    const osc  = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(gainVal || 0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur + 0.05);
+  },
+  switchClick() { this._play(440, 'sine', 0.08, 0.1); },
+  correct() {
+    if (!state.soundEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    [600, 800, 1100].forEach((f, i) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.frequency.setValueAtTime(f, now + i*0.07);
+      g.gain.setValueAtTime(0.1, now + i*0.07);
+      g.gain.linearRampToValueAtTime(0, now + i*0.07 + 0.25);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(now + i*0.07); o.stop(now + i*0.07 + 0.3);
+    });
+  },
+  wrong() { this._play(150, 'sawtooth', 0.4, 0.15); },
+  levelUp() {
+    if (!state.soundEnabled || !audioCtx) return;
+    [400,600,800,1200].forEach((f,i) => {
+      setTimeout(() => this._play(f, 'sine', 0.3, 0.2), i*80);
+    });
+  },
+};
+
+// ══════════════════════════════════════
+//   CANVAS + MAP
+// ══════════════════════════════════════
+const canvas = document.getElementById('gameCanvas');
+const ctx    = canvas.getContext('2d');
+
+let mapSize = 0, offsetX = 0, offsetY = 0;
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const usableH = canvas.height - 60; // below HUD
+  mapSize = Math.min(canvas.width, usableH) * 0.88;
+  offsetX = (canvas.width  - mapSize) / 2;
+  offsetY = 60 + (usableH - mapSize) / 2;
+}
+window.addEventListener('resize', () => { resize(); generateStars(); });
+resize();
+
+function toScreen(nx, ny) {
+  return { x: offsetX + nx * mapSize, y: offsetY + ny * mapSize };
+}
+
+// MAP — normalized 0..1 coords
+const MAP = {
+  nodes: {
+    sp_tl: { x:0.0,  y:0.0,  type:'spawn',   id:'sp_tl' },
+    sp_tr: { x:1.0,  y:0.0,  type:'spawn',   id:'sp_tr' },
+    sp_bl: { x:0.0,  y:1.0,  type:'spawn',   id:'sp_bl' },
+    sp_br: { x:1.0,  y:1.0,  type:'spawn',   id:'sp_br' },
+
+    sw_tl: { x:0.34, y:0.34, type:'switch',  id:'sw_tl', state:0 },
+    sw_tr: { x:0.66, y:0.34, type:'switch',  id:'sw_tr', state:0 },
+    sw_bl: { x:0.34, y:0.66, type:'switch',  id:'sw_bl', state:0 },
+    sw_br: { x:0.66, y:0.66, type:'switch',  id:'sw_br', state:0 },
+
+    st_top:    { x:0.5,  y:0.12, type:'station', color:'red',    id:'st_top'    },
+    st_right:  { x:0.88, y:0.5,  type:'station', color:'blue',   id:'st_right'  },
+    st_bottom: { x:0.5,  y:0.88, type:'station', color:'yellow', id:'st_bottom' },
+    st_left:   { x:0.12, y:0.5,  type:'station', color:'purple', id:'st_left'   },
+  },
+  paths: {
+    sp_tl: { target:'sw_tl' },
+    sp_tr: { target:'sw_tr' },
+    sp_bl: { target:'sw_bl' },
+    sp_br: { target:'sw_br' },
+    sw_tl: { target0:'st_left',   target1:'st_top'    },
+    sw_tr: { target0:'st_top',    target1:'st_right'  },
+    sw_bl: { target0:'st_bottom', target1:'st_left'   },
+    sw_br: { target0:'st_right',  target1:'st_bottom' },
+  }
+};
+
+// ══════════════════════════════════════
+//   STAR BACKGROUND
+// ══════════════════════════════════════
+let stars = [];
+
+function generateStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 4000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x:    Math.random() * canvas.width,
+      y:    Math.random() * canvas.height,
+      r:    Math.random() * 1.5 + 0.3,
+      a:    Math.random() * 0.8 + 0.2,
+      twinkle: Math.random() * Math.PI * 2,
+      speed:   Math.random() * 0.02 + 0.005,
+    });
+  }
+}
+generateStars();
+
+function drawStars(t) {
+  stars.forEach(s => {
+    const alpha = s.a * (0.5 + 0.5 * Math.sin(s.twinkle + t * s.speed));
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+}
+
+// Decorations (nebula blobs)
+let nebulas = [];
+function generateNebulas() {
+  nebulas = [];
+  const cols = ['rgba(124,58,237,', 'rgba(59,130,246,', 'rgba(167,85,247,', 'rgba(6,182,212,'];
+  for (let i = 0; i < 8; i++) {
+    nebulas.push({
+      x: Math.random(),
+      y: Math.random(),
+      r: Math.random() * 0.12 + 0.04,
+      col: cols[Math.floor(Math.random() * cols.length)],
+      a: Math.random() * 0.12 + 0.04,
+    });
+  }
+}
+generateNebulas();
+
+// ══════════════════════════════════════
+//   DRAW HELPERS
+// ══════════════════════════════════════
+function drawBackground() {
+  // Deep space gradient
+  const grad = ctx.createRadialGradient(
+    canvas.width/2, canvas.height/2, 0,
+    canvas.width/2, canvas.height/2, Math.max(canvas.width, canvas.height)/1.5
+  );
+  grad.addColorStop(0, '#0F0B1F');
+  grad.addColorStop(0.5, '#080612');
+  grad.addColorStop(1, '#04030A');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  // Nebulas
+  nebulas.forEach(n => {
+    const pos = { x: n.x * canvas.width, y: n.y * canvas.height };
+    const r   = n.r * Math.min(canvas.width, canvas.height);
+    const g2  = ctx.createRadialGradient(pos.x, pos.y, 0, pos.x, pos.y, r);
+    g2.addColorStop(0, n.col + n.a + ')');
+    g2.addColorStop(1, n.col + '0)');
+    ctx.fillStyle = g2;
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawTrackSegment(n1, n2, alpha) {
+  const p1 = toScreen(n1.x, n1.y);
+  const p2 = toScreen(n2.x, n2.y);
+  const dx = p2.x - p1.x, dy = p2.y - p1.y;
+  const len = Math.sqrt(dx*dx + dy*dy);
+  const angle = Math.atan2(dy, dx);
+  const sleeperCount = Math.max(3, Math.floor(len / (mapSize * 0.035)));
+
+  ctx.globalAlpha = alpha || 1;
+
+  // Glow under track
+  ctx.shadowBlur  = 6;
+  ctx.shadowColor = 'rgba(124,58,237,0.3)';
+
+  // Sleepers
+  ctx.save();
+  ctx.strokeStyle = '#2D2547';
+  ctx.lineWidth   = 5;
+  for (let i = 0; i <= sleeperCount; i++) {
+    const tt = i / sleeperCount;
+    const tx = p1.x + dx * tt;
+    const ty = p1.y + dy * tt;
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.rotate(angle);
+    ctx.beginPath();
+    ctx.moveTo(0, -mapSize * 0.016);
+    ctx.lineTo(0,  mapSize * 0.016);
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.restore();
+
+  // Rail (double line)
+  const perp = { x: Math.sin(angle) * 4, y: -Math.cos(angle) * 4 };
+  [1, -1].forEach(sign => {
+    ctx.strokeStyle = '#4B3D6E';
+    ctx.lineWidth   = 3;
+    ctx.lineCap     = 'round';
+    ctx.beginPath();
+    ctx.moveTo(p1.x + perp.x * sign, p1.y + perp.y * sign);
+    ctx.lineTo(p2.x + perp.x * sign, p2.y + perp.y * sign);
+    ctx.stroke();
+
+    // Highlight
+    ctx.strokeStyle = 'rgba(124,58,237,0.25)';
+    ctx.lineWidth   = 1;
+    ctx.beginPath();
+    ctx.moveTo(p1.x + perp.x * sign, p1.y + perp.y * sign);
+    ctx.lineTo(p2.x + perp.x * sign, p2.y + perp.y * sign);
+    ctx.stroke();
+  });
+
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 1;
+}
+
+function drawSwitch(sw) {
+  const pos    = toScreen(sw.x, sw.y);
+  const radius = mapSize * 0.038;
+  const pathData  = MAP.paths[sw.id];
+  const targetId  = sw.state === 0 ? pathData.target0 : pathData.target1;
+  const targetNode= MAP.nodes[targetId];
+  const targetPos = toScreen(targetNode.x, targetNode.y);
+  const angle     = Math.atan2(targetPos.y - pos.y, targetPos.x - pos.x);
+
+  // Outer glow
+  ctx.shadowBlur  = 20;
+  ctx.shadowColor = '#F59E0B';
+
+  // Outer ring
+  ctx.strokeStyle = 'rgba(245,158,11,0.4)';
+  ctx.lineWidth   = 2;
+  ctx.beginPath();
+  ctx.arc(pos.x, pos.y, radius + 6, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Main circle
+  const swGrad = ctx.createRadialGradient(pos.x - radius*0.2, pos.y - radius*0.2, 0, pos.x, pos.y, radius);
+  swGrad.addColorStop(0, '#FDE68A');
+  swGrad.addColorStop(0.5, '#F59E0B');
+  swGrad.addColorStop(1, '#D97706');
+  ctx.fillStyle = swGrad;
+  ctx.beginPath();
+  ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // White border
+  ctx.shadowBlur  = 0;
+  ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+  ctx.lineWidth   = 1.5;
+  ctx.stroke();
+
+  // Direction arrow
+  ctx.save();
+  ctx.translate(pos.x, pos.y);
+  ctx.rotate(angle);
+  ctx.fillStyle = '#92400E';
+  ctx.shadowBlur  = 4;
+  ctx.shadowColor = 'rgba(0,0,0,0.5)';
+  const ar = radius * 0.45;
+  ctx.beginPath();
+  ctx.moveTo(ar * 1.2, 0);
+  ctx.lineTo(-ar * 0.8, -ar * 0.7);
+  ctx.lineTo(-ar * 0.4, 0);
+  ctx.lineTo(-ar * 0.8,  ar * 0.7);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.shadowBlur = 0;
+}
+
+function drawStation(st) {
+  const pos  = toScreen(st.x, st.y);
+  const col  = CONFIG.colors.stations[st.color];
+  const size = mapSize * 0.058;
+
+  // Glow
+  ctx.shadowBlur  = 24;
+  ctx.shadowColor = col;
+
+  // Outer pulse ring
+  const pulsePct = (Math.sin(state.frames * 0.04) + 1) / 2;
+  ctx.strokeStyle = col;
+  ctx.globalAlpha = pulsePct * 0.4;
+  ctx.lineWidth   = 2;
+  ctx.beginPath();
+  ctx.arc(pos.x, pos.y, size * 1.9, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+
+  // Platform base (rounded rect)
+  ctx.fillStyle = col;
+  ctx.beginPath();
+  const hw = size * 1.3, hh = size;
+  const r  = size * 0.25;
+  ctx.roundRect(pos.x - hw, pos.y, hw*2, hh, r);
+  ctx.fill();
+
+  // Roof (triangle)
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y - size * 1.1);
+  ctx.lineTo(pos.x + hw + size * 0.2, pos.y);
+  ctx.lineTo(pos.x - hw - size * 0.2, pos.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Roof shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.2)';
+  ctx.beginPath();
+  ctx.moveTo(pos.x, pos.y - size * 1.1);
+  ctx.lineTo(pos.x + hw + size * 0.2, pos.y);
+  ctx.lineTo(pos.x - hw - size * 0.2, pos.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Window
+  ctx.fillStyle = 'rgba(255,255,255,0.3)';
+  ctx.beginPath();
+  ctx.roundRect(pos.x - size * 0.4, pos.y + size * 0.2, size * 0.8, size * 0.55, size * 0.1);
+  ctx.fill();
+
+  // Label
+  ctx.shadowBlur  = 0;
+  ctx.fillStyle   = 'white';
+  ctx.font        = `bold ${Math.max(10, mapSize * 0.022)}px Nunito, sans-serif`;
+  ctx.textAlign   = 'center';
+  ctx.textBaseline= 'top';
+  ctx.fillText(st.color.charAt(0).toUpperCase() + st.color.slice(1), pos.x, pos.y - size * 1.5);
+
+  ctx.shadowBlur  = 0;
+}
+
+function drawTrain(t) {
+  const n1 = MAP.nodes[t.prevNodeId];
+  const n2 = MAP.nodes[t.nextNodeId];
+  const p1 = toScreen(n1.x, n1.y);
+  const p2 = toScreen(n2.x, n2.y);
+  const cx = p1.x + (p2.x - p1.x) * t.progress;
+  const cy = p1.y + (p2.y - p1.y) * t.progress;
+  const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+  const size  = mapSize * 0.028;
+
+  // Trail glow
+  ctx.shadowBlur  = 18;
+  ctx.shadowColor = t.color;
+
+  // Shadow
+  ctx.fillStyle   = 'rgba(0,0,0,0.4)';
+  ctx.beginPath();
+  ctx.arc(cx + 3, cy + 3, size, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+
+  // Body
+  const bodyGrad = ctx.createRadialGradient(cx - size*0.3, cy - size*0.3, 0, cx, cy, size);
+  bodyGrad.addColorStop(0, lightenColor(t.color, 40));
+  bodyGrad.addColorStop(0.7, t.color);
+  bodyGrad.addColorStop(1, darkenColor(t.color, 30));
+  ctx.fillStyle = bodyGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, size, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Highlight
+  ctx.fillStyle = 'rgba(255,255,255,0.45)';
+  ctx.beginPath();
+  ctx.arc(cx - size*0.28, cy - size*0.28, size*0.38, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Direction nub
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  ctx.fillStyle = darkenColor(t.color, 20);
+  ctx.beginPath();
+  ctx.arc(size * 0.65, 0, size * 0.22, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.shadowBlur = 0;
+}
+
+function drawParticles() {
+  state.particles.forEach(p => {
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.shadowBlur  = 8;
+    ctx.shadowColor = p.color;
+    ctx.fillStyle   = p.color;
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, mapSize * 0.012 * p.life, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur  = 0;
+}
+
+function lightenColor(hex, amount) {
+  const num = parseInt(hex.replace('#',''), 16);
+  const r = Math.min(255, (num >> 16) + amount);
+  const g = Math.min(255, ((num >> 8) & 0xFF) + amount);
+  const b = Math.min(255, (num & 0xFF) + amount);
+  return '#' + ((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
+}
+
+function darkenColor(hex, amount) {
+  const num = parseInt(hex.replace('#',''), 16);
+  const r = Math.max(0, (num >> 16) - amount);
+  const g = Math.max(0, ((num >> 8) & 0xFF) - amount);
+  const b = Math.max(0, (num & 0xFF) - amount);
+  return '#' + ((r<<16)|(g<<8)|b).toString(16).padStart(6,'0');
+}
+
+// ══════════════════════════════════════
+//   MAIN DRAW
+// ══════════════════════════════════════
+function draw() {
+  if (state.screen !== 'playing' && state.screen !== 'paused') return;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawBackground();
+  drawStars(state.frames);
+
+  ctx.lineCap = 'round';
+
+  // Tracks: spawners → switches
+  state.activeSpawners.forEach(id => {
+    const n1 = MAP.nodes[id];
+    const n2 = MAP.nodes[MAP.paths[id].target];
+    drawTrackSegment(n1, n2, 0.8);
+  });
+
+  // Tracks: switches → stations (both branches)
+  ['sw_tl','sw_tr','sw_bl','sw_br'].forEach(id => {
+    const sw = MAP.nodes[id];
+    const pd = MAP.paths[id];
+    // Active branch full opacity, inactive dimmed
+    drawTrackSegment(sw, MAP.nodes[pd.target0], sw.state === 0 ? 1 : 0.35);
+    drawTrackSegment(sw, MAP.nodes[pd.target1], sw.state === 1 ? 1 : 0.35);
+  });
+
+  // Stations
+  Object.values(MAP.nodes).filter(n => n.type === 'station').forEach(drawStation);
+
+  // Switches
+  Object.values(MAP.nodes).filter(n => n.type === 'switch').forEach(drawSwitch);
+
+  // Trains
+  state.trains.forEach(drawTrain);
+
+  // Particles
+  drawParticles();
+}
+
+// ══════════════════════════════════════
+//   GAME LOGIC
+// ══════════════════════════════════════
+let animId = null;
+
+function gameLoop() {
+  if (state.screen !== 'playing') return;
+  update();
+  draw();
+  animId = requestAnimationFrame(gameLoop);
+}
+
+function update(scale) {
+  scale = scale || 1;
+  state.frames += scale;
+
+  // Spawn trains
+  const interval = Math.max(48, CONFIG.spawnBase - state.level * CONFIG.spawnDec);
+  if (state.frames - state.lastSpawn > interval) {
+    spawnTrain();
+    state.lastSpawn = state.frames;
+  }
+
+  // Move trains
+  const speed = CONFIG.trainSpeedBase + state.level * CONFIG.trainSpeedInc;
+  state.trains.forEach(t => {
+    t.progress += (t.speed || speed) * scale;
+    if (t.progress >= 1) {
+      t.progress = 0;
+      const currentNode = MAP.nodes[t.nextNodeId];
+      t.prevNodeId = t.nextNodeId;
+
+      if (currentNode.type === 'station') {
+        const correct = currentNode.color === t.targetColorName;
+        if (correct) {
+          const pts = 10 + state.level * 5;
+          state.score   += pts;
+          state.energy  += 8 + state.level * 3;
+          state.totalCorrect++;
+          Sounds.correct();
+          const sp = toScreen(currentNode.x, currentNode.y);
+          createParticles(sp.x, sp.y, t.color, 24);
+
+          // Score float
+          showScoreFloat(sp.x, sp.y, '+' + pts);
+
+          // Level up
+          if (state.score >= state.level * 350) levelUp();
+        } else {
+          loseLife();
+          state.totalWrong++;
+        }
+        t.isDead = true;
+      } else if (currentNode.type === 'switch') {
+        const pd     = MAP.paths[currentNode.id];
+        t.nextNodeId = currentNode.state === 0 ? pd.target0 : pd.target1;
+      }
+    }
+  });
+  state.trains = state.trains.filter(t => !t.isDead);
+
+  // Collision between trains on same segment
+  for (let i = 0; i < state.trains.length; i++) {
+    for (let j = i+1; j < state.trains.length; j++) {
+      const a = state.trains[i], b = state.trains[j];
+      if (a.prevNodeId === b.prevNodeId && a.nextNodeId === b.nextNodeId) {
+        if (Math.abs(a.progress - b.progress) < 0.12) {
+          const sp = toScreen(MAP.nodes[a.prevNodeId].x, MAP.nodes[a.prevNodeId].y);
+          createParticles(sp.x, sp.y, '#FFFFFF', 16);
+          loseLife();
+          a.isDead = b.isDead = true;
+        }
+      }
+    }
+  }
+  state.trains = state.trains.filter(t => !t.isDead);
+
+  // Update particles
+  state.particles.forEach(p => {
+    p.x  += p.vx;
+    p.y  += p.vy;
+    p.vy += 0.12; // gravity
+    p.life -= 0.022;
+  });
+  state.particles = state.particles.filter(p => p.life > 0);
+
+  updateHUD();
+}
+
+function spawnTrain() {
+  const spawnerId = state.activeSpawners[Math.floor(Math.random() * state.activeSpawners.length)];
+  let possibleColors = [];
+  if (spawnerId === 'sp_tl') possibleColors = ['purple', 'red'];
+  else if (spawnerId === 'sp_tr') possibleColors = ['red', 'blue'];
+  else if (spawnerId === 'sp_bl') possibleColors = ['yellow', 'purple'];
+  else if (spawnerId === 'sp_br') possibleColors = ['blue', 'yellow'];
+
+  const colorKey = possibleColors[Math.floor(Math.random() * possibleColors.length)];
+
+  state.trains.push({
+    id:              Date.now() + Math.random(),
+    prevNodeId:      spawnerId,
+    nextNodeId:      MAP.paths[spawnerId].target,
+    progress:        0,
+    speed:           CONFIG.trainSpeedBase + state.level * CONFIG.trainSpeedInc,
+    color:           CONFIG.colors.stations[colorKey],
+    targetColorName: colorKey,
+    isDead:          false,
+  });
+}
+
+function createParticles(x, y, color, count) {
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const s = Math.random() * 4 + 1.5;
+    state.particles.push({
+      x, y,
+      vx:   Math.cos(a) * s,
+      vy:   Math.sin(a) * s - 2,
+      life: 1.0,
+      color,
+    });
+  }
+}
+
+// Score floating text
+let floaters = [];
+function showScoreFloat(x, y, text) {
+  floaters.push({ x, y, text, life: 1, vy: -1.5 });
+}
+
+function drawFloaters() {
+  floaters.forEach(f => {
+    ctx.globalAlpha = f.life;
+    ctx.fillStyle   = '#F59E0B';
+    ctx.shadowBlur  = 8;
+    ctx.shadowColor = '#F59E0B';
+    ctx.font        = `bold ${mapSize * 0.028}px Nunito, sans-serif`;
+    ctx.textAlign   = 'center';
+    ctx.fillText(f.text, f.x, f.y);
+    f.y   += f.vy;
+    f.life -= 0.025;
+  });
+  floaters = floaters.filter(f => f.life > 0);
+  ctx.globalAlpha = 1;
+  ctx.shadowBlur  = 0;
+}
+
+// Wrap draw to include floaters
+const _draw = draw;
+function drawAll() {
+  _draw();
+  if (state.screen === 'playing') drawFloaters();
+}
+
+function loseLife() {
+  state.lives--;
+  Sounds.wrong();
+
+  // Red flash overlay
+  const flash = document.createElement('div');
+  flash.style.cssText = 'position:fixed;inset:0;background:rgba(244,63,94,0.25);pointer-events:none;z-index:99;transition:opacity 0.15s';
+  document.body.appendChild(flash);
+  setTimeout(() => { flash.style.opacity = '0'; setTimeout(() => flash.remove(), 200); }, 80);
+
+  updateHUD();
+  if (state.lives <= 0) gameOver();
+}
+
+function levelUp() {
+  state.level++;
+  Sounds.levelUp();
+  if (state.level === 2 && !state.activeSpawners.includes('sp_bl')) state.activeSpawners.push('sp_bl');
+  if (state.level === 4 && !state.activeSpawners.includes('sp_br')) state.activeSpawners.push('sp_br');
+
+  // Show banner
+  const banner = document.getElementById('level-up-banner');
+  banner.textContent = `⬆️ Level ${state.level}!`;
+  banner.style.opacity = '1';
+  setTimeout(() => { banner.style.opacity = '0'; }, 2200);
+}
+
+function updateHUD() {
+  document.getElementById('scoreVal').textContent = state.score;
+  document.getElementById('lvlVal').textContent   = state.level;
+  const hearts = '❤️'.repeat(Math.max(0, state.lives)) + '🖤'.repeat(Math.max(0, CONFIG.maxLives - state.lives));
+  document.getElementById('livesVal').textContent = hearts;
+}
+
+// ══════════════════════════════════════
+//   GAME OVER
+// ══════════════════════════════════════
+function gameOver() {
+  state.screen = 'gameover';
+  cancelAnimationFrame(animId);
+
+  const isNewBest = state.score > 0 && state.score > state.highScore;
+  if (isNewBest) state.highScore = state.score;
+
+  // Save to Brain Trainer storage
+  try {
+    const playTime = Math.round((Date.now() - state.sessionStart) / 1000);
+    const accuracy = (state.totalCorrect + state.totalWrong) > 0
+      ? Math.round(state.totalCorrect / (state.totalCorrect + state.totalWrong) * 100) : 0;
+
+    Storage.updateGameStats('attention', {
+      score:   state.score,
+      level:   state.level,
+      correct: state.totalCorrect,
+      wrong:   state.totalWrong,
+      energy:  Math.round(state.energy / 10),
+      lost:    true,
+    });
+    Storage.profile.addReward('energy', Math.round(state.energy / 10));
+    Storage.profile.addXP(Math.round(state.score / 8));
+    Storage.statistics.recordGame('attention', { score: state.score, won: false, playTimeSeconds: playTime });
+    Storage.history.addGame('Attention Trainer', state.score);
+    // Daily challenge tracking
+    try { Storage.challenges.completeTask('attention'); } catch(e) {}
+  } catch(e) {
+    // Fallback
+    localStorage.setItem('bt-attention-hs', String(state.highScore));
+  }
+
+  // Show game over panel
+  document.getElementById('goScore').textContent  = state.score;
+  document.getElementById('goBest').textContent   = state.highScore;
+  document.getElementById('goLevel').textContent  = state.level;
+  document.getElementById('goEnergy').textContent = Math.round(state.energy / 10);
+
+  const msgs = [
+    [0,   "Keep practicing! You'll get there!"],
+    [100, "Good start! Your focus is building."],
+    [300, "Great focus! You're getting sharper."],
+    [600, "Excellent! Strong attention control."],
+    [1000,"Outstanding! You're a Master Conductor!"],
+  ];
+  const msg = [...msgs].reverse().find(m => state.score >= m[0]);
+  document.getElementById('goFeedback').textContent = msg ? msg[1] : "Good focus!";
+
+  document.getElementById('newBestBadge').classList.toggle('hidden', !isNewBest);
+  document.getElementById('gameOverScreen').classList.remove('hidden');
+
+  // Show bottom ad after game over
+  document.getElementById('ad-bottom').style.display = 'block';
+  try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch(e) {}
+}
+
+// ══════════════════════════════════════
+//   RESET
+// ══════════════════════════════════════
+function resetGame() {
+  cancelAnimationFrame(animId);
+  state.score          = 0;
+  state.lives          = CONFIG.maxLives;
+  state.level          = 1;
+  state.trains         = [];
+  state.particles      = [];
+  floaters             = [];
+  state.activeSpawners = ['sp_tl', 'sp_tr'];
+  state.screen         = 'playing';
+  state.frames         = 0;
+  state.lastSpawn      = 0;
+  state.energy         = 0;
+  state.totalCorrect   = 0;
+  state.totalWrong     = 0;
+  state.sessionStart   = Date.now();
+  document.getElementById('ad-bottom').style.display = 'none';
+
+  // Randomize switch states
+  Object.values(MAP.nodes).forEach(n => {
+    if (n.type === 'switch') n.state = Math.random() > 0.5 ? 1 : 0;
+  });
+
+  generateNebulas();
+  updateHUD();
+  lastTs = 0;
+  animId = requestAnimationFrame(gameLoopWrapper);
+}
+
+let lastTs = 0;
+function gameLoopWrapper(ts) {
+  if (state.screen !== 'playing') return;
+  // Frame-rate independent: 1.0 == one 60fps frame (works on 120/144Hz screens too)
+  const scale = lastTs ? Math.min((ts - lastTs) / 16.667, 3) : 1;
+  lastTs = ts;
+  update(scale);
+  drawAll();
+  animId = requestAnimationFrame(gameLoopWrapper);
+}
+
+// ══════════════════════════════════════
+//   INPUT
+// ══════════════════════════════════════
+function handleInput(e) {
+  if (state.screen !== 'playing') return;
+
+  let cx, cy;
+  if (e.changedTouches) {
+    cx = e.changedTouches[0].clientX;
+    cy = e.changedTouches[0].clientY;
+    e.preventDefault();
+  } else {
+    cx = e.clientX;
+    cy = e.clientY;
+  }
+
+  const clickRadius = mapSize * 0.09;
+  const switches = Object.values(MAP.nodes).filter(n => n.type === 'switch');
+  let hit = false;
+
+  switches.forEach(sw => {
+    const pos  = toScreen(sw.x, sw.y);
+    const dist = Math.hypot(cx - pos.x, cy - pos.y);
+    if (dist < clickRadius) {
+      sw.state = sw.state === 0 ? 1 : 0;
+      Sounds.switchClick();
+      // Brief glow particle burst at switch
+      createParticles(pos.x, pos.y, '#F59E0B', 8);
+      hit = true;
+    }
+  });
+}
+
+canvas.addEventListener('mousedown',  handleInput);
+canvas.addEventListener('touchstart', handleInput, { passive: false });
+
+// ══════════════════════════════════════
+//   UI BUTTONS
+// ══════════════════════════════════════
+document.getElementById('btnStart').addEventListener('click', () => {
+  initAudio();
+  document.getElementById('startScreen').classList.add('hidden');
+  resetGame();
+});
+
+document.getElementById('btnPause').addEventListener('click', () => {
+  if (state.screen === 'playing') {
+    state.screen = 'paused';
+    cancelAnimationFrame(animId);
+    document.getElementById('pauseScreen').classList.remove('hidden');
+    draw(); // Static frame while paused
+  }
+});
+
+document.getElementById('btnResume').addEventListener('click', () => {
+  document.getElementById('pauseScreen').classList.add('hidden');
+  state.screen = 'playing';
+  lastTs = 0;
+  animId = requestAnimationFrame(gameLoopWrapper);
+});
+
+document.getElementById('btnQuit').addEventListener('click', () => {
+  document.getElementById('pauseScreen').classList.add('hidden');
+  cancelAnimationFrame(animId);
+  window.location.href = '../index.html';
+});
+
+document.getElementById('btnRestart').addEventListener('click', () => {
+  document.getElementById('gameOverScreen').classList.add('hidden');
+  resetGame();
+});
+
+document.getElementById('btnSound').addEventListener('click', function() {
+  state.soundEnabled = !state.soundEnabled;
+  this.textContent   = state.soundEnabled ? '🔊' : '🔇';
+});
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+    document.getElementById('btnPause').click();
+  }
+  if (e.key === 'm' || e.key === 'M') {
+    document.getElementById('btnSound').click();
+  }
+});
+
+// ══════════════════════════════════════
+//   INIT
+// ══════════════════════════════════════
+// Draw static start background
+(function initDraw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawBackground();
+  drawStars(0);
+  ctx.lineCap = 'round';
+  state.activeSpawners.forEach(id => {
+    const n1 = MAP.nodes[id];
+    const n2 = MAP.nodes[MAP.paths[id].target];
+    drawTrackSegment(n1, n2, 0.5);
+  });
+  ['sw_tl','sw_tr','sw_bl','sw_br'].forEach(id => {
+    const sw = MAP.nodes[id];
+    const pd = MAP.paths[id];
+    drawTrackSegment(sw, MAP.nodes[pd.target0], 0.35);
+    drawTrackSegment(sw, MAP.nodes[pd.target1], 0.35);
+    drawSwitch(sw);
+  });
+  Object.values(MAP.nodes).filter(n => n.type === 'station').forEach(drawStation);
+})();
+
+// Update initial high score display
+document.getElementById('goBest').textContent = state.highScore;
+</script>
+
+  <script src="../assets/js/cookie-consent.js" defer></script>
+</body>
+</html>

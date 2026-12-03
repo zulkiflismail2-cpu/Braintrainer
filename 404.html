@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A1A">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <title>404 — Page Not Found · Brain Trainer</title>
+  <script>(function(){try{const t=localStorage.getItem('braintrainer-theme')||'system';const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();</script>
+  <style>
+    .error-page { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:var(--space-8); position:relative; overflow:hidden; }
+    .error-bg-orb { position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none; }
+    .error-bg-orb--1 { width:400px; height:400px; background:radial-gradient(circle,rgba(124,58,237,0.2),transparent); top:-10%; left:-10%; animation:orbFloat1 12s ease-in-out infinite; }
+    .error-bg-orb--2 { width:300px; height:300px; background:radial-gradient(circle,rgba(59,130,246,0.15),transparent); bottom:0; right:-5%; animation:orbFloat2 15s ease-in-out infinite; }
+    .error-code { font-family:var(--font-display); font-size:clamp(6rem,20vw,12rem); font-weight:900; background:linear-gradient(135deg,var(--color-primary-light),var(--color-accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; margin-bottom:var(--space-2); animation:fadeInDown var(--duration-slow) var(--ease-out) both; }
+    .error-emoji { font-size:clamp(3rem,8vw,5rem); margin-bottom:var(--space-4); animation:float 4s ease-in-out infinite; }
+    .error-title { font-family:var(--font-display); font-size:clamp(var(--text-2xl),4vw,var(--text-4xl)); font-weight:800; color:var(--text-primary); margin-bottom:var(--space-3); animation:fadeInUp var(--duration-slow) 0.1s var(--ease-out) both; }
+    .error-desc { color:var(--text-secondary); font-size:var(--text-lg); max-width:45ch; margin:0 auto var(--space-8); animation:fadeInUp var(--duration-slow) 0.2s var(--ease-out) both; }
+    .error-actions { display:flex; flex-wrap:wrap; gap:var(--space-3); justify-content:center; animation:fadeInUp var(--duration-slow) 0.3s var(--ease-out) both; margin-bottom:var(--space-12); }
+    .error-games { display:flex; flex-wrap:wrap; gap:var(--space-3); justify-content:center; animation:fadeInUp var(--duration-slow) 0.4s var(--ease-out) both; }
+  </style>
+</head>
+<body>
+<nav class="nav scrolled"><div class="container nav__inner">
+  <a href="index.html" class="nav__logo"><div class="nav__logo-icon">🧠</div><span class="nav__logo-text">Brain Trainer</span></a>
+  <div class="nav__actions">
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme">☀️</button>
+  </div>
+</div></nav>
+
+<main class="error-page" role="main" aria-label="Page not found">
+  <div class="error-bg-orb error-bg-orb--1" aria-hidden="true"></div>
+  <div class="error-bg-orb error-bg-orb--2" aria-hidden="true"></div>
+
+  <div style="position:relative;z-index:1">
+    <div class="error-emoji" aria-hidden="true">🧠</div>
+    <div class="error-code" aria-label="Error 404">404</div>
+    <h1 class="error-title">Your Brain Went Somewhere Else!</h1>
+    <p class="error-desc">The page you're looking for doesn't exist, or it may have been moved. Let's get you back on track — your brain training awaits.</p>
+
+    <div class="error-actions">
+      <a href="index.html" class="btn btn--primary btn--xl">🏠 Go Home</a>
+      <a href="games/memory.html" class="btn btn--ghost btn--lg">🎮 Play a Game</a>
+    </div>
+
+    <p style="color:var(--text-muted);font-size:var(--text-sm);margin-bottom:var(--space-4)">Or jump straight to a game:</p>
+    <div class="error-games">
+      <a href="games/memory.html"     class="badge badge--memory"     style="padding:var(--space-2) var(--space-4);font-size:var(--text-sm)">🧠 Memory Trainer</a>
+      <a href="games/math.html"       class="badge badge--math"       style="padding:var(--space-2) var(--space-4);font-size:var(--text-sm)">➕ Math Trainer</a>
+      <a href="games/attention.html"  class="badge badge--attention"  style="padding:var(--space-2) var(--space-4);font-size:var(--text-sm)">🚂 Attention Trainer</a>
+      <a href="games/vocabulary.html" class="badge badge--vocabulary"  style="padding:var(--space-2) var(--space-4);font-size:var(--text-sm)">📚 Vocabulary Trainer</a>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/app.js"></script>
+<script>document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>ThemeManager.toggle()));</script>
+</body>
+</html>

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0A0C1A">
+  <meta name="description" content="Math Trainer — Solve falling balloon equations to build mental arithmetic speed. Free forever.">
+  <meta property="og:title" content="Math Trainer — Brain Trainer">
+  <meta property="og:image" content="https://braintrainer.pages.dev/assets/images/og-math.png">
+  <link rel="canonical" href="https://braintrainer.pages.dev/games/math.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/games.css">
+  <!-- AdSense: uncomment and replace YOUR_PUB_ID -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_PUB_ID" crossorigin="anonymous"></script> -->
+  <title>Math Trainer — Brain Trainer</title>
+  <script>(function(){try{var t=localStorage.getItem('braintrainer-theme')||'system';var dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();</script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;height:100%;overflow-x:hidden;background:#0A0C1A;font-family:'Nunito',sans-serif;-webkit-tap-highlight-color:transparent;}
+    /* ── NAV ── */
+    .top-bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:8px;background:rgba(10,12,26,0.97);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.07);flex-wrap:wrap;}
+    .top-logo{display:flex;align-items:center;gap:8px;text-decoration:none;}
+    .top-logo-icon{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#5B21B6,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:14px;}
+    .top-logo-text{font-weight:900;font-size:14px;color:#F0EBF8;}
+    @media(max-width:400px){.top-logo-text{display:none;}}
+    .hud-group{display:flex;align-items:center;gap:6px;}
+    .hud-pill{display:flex;align-items:center;gap:5px;background:rgba(22,18,46,0.9);border:1px solid rgba(255,255,255,0.09);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;color:#F0EBF8;white-space:nowrap;}
+    .hud-pill--lives{border-color:rgba(244,63,94,0.35);}
+    .hud-pill--score{border-color:rgba(59,130,246,0.35);}
+    .hud-pill--combo{border-color:rgba(16,185,129,0.35);color:#34D399;}
+    .hud-pill--level{border-color:rgba(245,158,11,0.35);}
+    .mono{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;}
+    .top-btn{padding:5px 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.09);background:rgba(22,18,46,0.9);cursor:pointer;font-size:12px;font-weight:700;color:#7A6B96;font-family:'Nunito',sans-serif;transition:all .15s;}
+    .top-btn:hover{color:#F0EBF8;background:rgba(40,30,70,.9);}
+    /* ── BALLOON AREA ── */
+    .game-wrap{display:flex;flex-direction:column;min-height:calc(100vh - 56px);}
+    .balloon-area{flex:1;position:relative;overflow:hidden;min-height:220px;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(37,99,235,0.18) 0%,transparent 60%),#0A0C1A;}
+    .balloon-area::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(59,130,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(59,130,246,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none;}
+    #balloon-canvas{position:absolute;inset:0;width:100%;height:100%;}
+    .balloon{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;user-select:none;animation:dropBalloon linear forwards;}
+    .balloon__body{border-radius:50% 50% 50% 50%/60% 60% 40% 40%;display:flex;align-items:center;justify-content:center;box-shadow:inset -5px -5px 10px rgba(0,0,0,.3),0 4px 18px rgba(0,0,0,.4);position:relative;overflow:hidden;}
+    .balloon__body::after{content:'';position:absolute;top:14%;left:18%;width:26%;height:18%;background:rgba(255,255,255,0.42);border-radius:50%;transform:rotate(-35deg);}
+    .balloon__text{font-family:'JetBrains Mono',monospace;font-weight:700;color:white;text-shadow:0 2px 4px rgba(0,0,0,.5);text-align:center;position:relative;z-index:1;line-height:1.1;}
+    .balloon__string{width:2px;background:rgba(255,255,255,.25);border-radius:1px;}
+    @keyframes dropBalloon{from{transform:translateY(-130px)}to{transform:translateY(105vh)}}
+    /* ── STATUS ── */
+    .status-msg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(1.4rem,5vw,2.2rem);font-weight:900;pointer-events:none;z-index:20;opacity:0;text-align:center;text-shadow:0 4px 12px rgba(0,0,0,.8);}
+    .status-msg.pop{animation:sPop .9s ease forwards;}
+    @keyframes sPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-58%)}}
+    /* ── ANSWER SECTION ── */
+    .answer-section{background:rgba(10,12,26,0.99);border-top:1px solid rgba(255,255,255,.07);padding:12px 14px 8px;}
+    .answer-row{display:flex;align-items:center;gap:10px;background:rgba(22,18,46,0.8);border:2px solid rgba(59,130,246,.3);border-radius:14px;padding:10px 14px;margin-bottom:10px;transition:border-color .15s;}
+    .answer-row:focus-within{border-color:rgba(59,130,246,.7);}
+    .answer-prompt{font-size:13px;font-weight:700;color:#7A6B96;white-space:nowrap;}
+    .answer-val{flex:1;font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:900;color:#F0EBF8;min-width:50px;text-align:center;}
+    .answer-cursor{width:2px;height:26px;background:#3B82F6;border-radius:1px;animation:blink 1s ease-in-out infinite;}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .answer-submit{padding:8px 18px;border-radius:10px;border:none;cursor:pointer;background:linear-gradient(135deg,#2563EB,#3B82F6);color:white;font-weight:800;font-size:14px;font-family:'Nunito',sans-serif;flex-shrink:0;box-shadow:0 4px 12px rgba(37,99,235,.4);transition:transform .1s,box-shadow .1s;}
+    .answer-submit:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(37,99,235,.5);}
+    .answer-submit:active{transform:scale(0.96);}
+    /* Real hidden input for keyboard */
+    #real-input{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;top:0;left:0;}
+    /* ── NUMPAD ── */
+    .numpad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+    .nk{border:none;border-radius:11px;cursor:pointer;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:clamp(15px,4vw,20px);color:#F0EBF8;padding:clamp(10px,3vw,15px) 0;text-align:center;background:rgba(22,18,46,0.95);border:1px solid rgba(255,255,255,.09);-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;transition:transform .08s,background .1s;}
+    .nk:hover{background:rgba(37,99,235,.2);border-color:rgba(59,130,246,.3);}
+    .nk:active{transform:scale(0.91);background:rgba(37,99,235,.35);}
+    .nk--zero{grid-column:span 2;}
+    .nk--del{background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.25);color:#F87171;font-size:17px;}
+    .nk--del:hover{background:rgba(244,63,94,.25);}
+    .nk--neg{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.25);color:#FCD34D;}
+    .nk--ok{background:linear-gradient(135deg,#2563EB,#3B82F6);color:white;border-color:rgba(59,130,246,.5);font-size:16px;}
+    .nk--ok:hover{opacity:.9;}
+    .nk--clr{color:#F87171;border-color:rgba(244,63,94,.2);font-size:12px;letter-spacing:-.02em;}
+    .numpad-tip{font-size:11px;color:#4B3D6E;text-align:center;margin-top:7px;}
+    /* ── OVERLAYS ── */
+    .overlay{position:absolute;inset:0;z-index:40;background:rgba(0,0,0,.78);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:16px;}
+    .overlay.hidden{display:none;}
+    .panel{background:rgba(18,15,38,0.98);border:1px solid rgba(255,255,255,.11);border-radius:22px;padding:clamp(22px,5vw,36px);max-width:400px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);}
+    .panel__icon{font-size:3.2rem;display:block;margin-bottom:10px;}
+    .panel h2{font-family:'Nunito',sans-serif;font-size:clamp(1.5rem,4vw,2rem);font-weight:900;color:#F0EBF8;margin-bottom:8px;}
+    .panel p{font-size:14px;color:#7A6B96;line-height:1.6;margin-bottom:8px;}
+    .panel-stats{display:flex;justify-content:center;gap:24px;padding:14px 0;border-top:1px solid rgba(255,255,255,.07);border-bottom:1px solid rgba(255,255,255,.07);margin:12px 0;}
+    .ps-val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:900;color:#F0EBF8;line-height:1;}
+    .ps-lbl{font-size:10px;color:#4B3D6E;text-transform:uppercase;letter-spacing:.06em;margin-top:3px;}
+    .panel-btn{width:100%;padding:13px;border-radius:13px;border:none;cursor:pointer;font-weight:900;font-size:15px;font-family:'Nunito',sans-serif;margin-top:10px;transition:transform .12s,box-shadow .12s,opacity .15s;}
+    .panel-btn:hover{transform:translateY(-2px);}
+    .panel-btn--primary{background:linear-gradient(135deg,#2563EB,#3B82F6);color:white;box-shadow:0 4px 18px rgba(37,99,235,.42);}
+    .panel-btn--ghost{background:rgba(255,255,255,.06);color:#7A6B96;border:1px solid rgba(255,255,255,.1);}
+    .panel-btn--ghost:hover{color:#F0EBF8;}
+    /* game over extras */
+    .go-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+    .go-stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:13px;}
+    .go-stat--hi{border-color:rgba(59,130,246,.35);background:rgba(37,99,235,.08);}
+    .go-stat__val{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:900;color:#F0EBF8;line-height:1;}
+    .go-stat--hi .go-stat__val{color:#60A5FA;}
+    .go-stat__lbl{font-size:10px;color:#4B3D6E;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+    .new-best{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:999px;margin-bottom:10px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4);color:#F59E0B;font-weight:800;font-size:12px;}
+    .share-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;border-radius:12px;border:1.5px solid rgba(59,130,246,.3);background:rgba(37,99,235,.08);color:#60A5FA;font-weight:700;font-size:13px;font-family:'Nunito',sans-serif;cursor:pointer;margin-top:8px;transition:all .15s;}
+    .share-btn:hover{background:rgba(37,99,235,.18);border-color:rgba(59,130,246,.5);}
+    .panel-link{display:block;padding:10px;color:#4B3D6E;font-size:13px;font-weight:700;text-decoration:none;margin-top:6px;transition:color .15s;}
+    .panel-link:hover{color:#7A6B96;}
+    /* bottom fixed ad */
+    #ad-bottom{position:fixed;bottom:0;left:0;right:0;z-index:200;background:rgba(10,12,26,.97);border-top:1px solid rgba(255,255,255,.06);text-align:center;padding:4px 0;display:none;}
+    .ad-lbl{font-size:10px;color:#4B3D6E;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px;}
+  </style>
+</head>
+<body>
+
+<!-- Game page -->
+<div class="game-wrap">
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="../index.html" class="top-logo">
+      <div class="top-logo-icon">🧠</div>
+      <span class="top-logo-text">Brain Trainer</span>
+    </a>
+    <div class="hud-group">
+      <div class="hud-pill hud-pill--lives"><span id="livesEl">❤️❤️❤️❤️❤️</span></div>
+      <div class="hud-pill hud-pill--score">SCORE <span class="mono" id="scoreEl">0</span></div>
+      <div class="hud-pill hud-pill--combo" id="comboEl" style="display:none">🔥×<span id="comboNum">0</span></div>
+      <div class="hud-pill hud-pill--level">LVL <span class="mono" id="levelEl">1</span></div>
+    </div>
+    <div class="hud-group">
+      <button class="top-btn" id="btnSnd">🔊</button>
+      <button class="top-btn" id="btnPause">⏸</button>
+      <a href="../index.html" class="top-btn">🏠</a>
+    </div>
+  </div>
+
+  <!-- BALLOON AREA -->
+  <div class="balloon-area" id="balloonArea">
+    <div id="balloon-container"></div>
+    <div class="status-msg" id="statusMsg"></div>
+
+    <!-- START SCREEN -->
+    <div class="overlay" id="startScreen">
+      <div class="panel">
+        <span class="panel__icon">🎈</span>
+        <h2>Math Trainer</h2>
+        <p>Balloons fall with equations — solve them before they reach the bottom. Use the number pad or your keyboard!</p>
+        <div class="panel-stats">
+          <div><div class="ps-val" id="startBest">0</div><div class="ps-lbl">Best Score</div></div>
+          <div><div class="ps-val" id="startCombo">0</div><div class="ps-lbl">Best Combo</div></div>
+          <div><div class="ps-val" id="startPlayed">0</div><div class="ps-lbl">Games Played</div></div>
+        </div>
+        <p style="font-size:12px;opacity:.45">Addition &amp; Subtraction · 5 lives · Scores saved locally</p>
+        <button class="panel-btn panel-btn--primary" id="btnStart">🚀 Start Game</button>
+        <a href="../index.html" class="panel-link">← Back to Home</a>
+      </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div class="overlay hidden" id="pauseScreen">
+      <div class="panel">
+        <span class="panel__icon">⏸</span>
+        <h2>Paused</h2>
+        <p>Take a breath — your score is waiting.</p>
+        <button class="panel-btn panel-btn--primary" id="btnResume">▶ Resume</button>
+        <a href="../index.html" class="panel-link">🏠 Quit to Home</a>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div class="overlay hidden" id="goScreen">
+      <div class="panel">
+        <div class="new-best" id="newBest" style="display:none">🏆 New High Score!</div>
+        <span class="panel__icon">🎈</span>
+        <h2>Game Over!</h2>
+        <div class="go-grid">
+          <div class="go-stat go-stat--hi"><div class="go-stat__val" id="goScore">0</div><div class="go-stat__lbl">Your Score</div></div>
+          <div class="go-stat"><div class="go-stat__val" id="goBest">0</div><div class="go-stat__lbl">Best Score</div></div>
+          <div class="go-stat"><div class="go-stat__val" id="goLevel">1</div><div class="go-stat__lbl">Level Reached</div></div>
+          <div class="go-stat"><div class="go-stat__val" id="goCombo">0</div><div class="go-stat__lbl">Best Combo</div></div>
+        </div>
+        <!-- Post-game ad slot -->
+        <div style="text-align:center;margin:10px 0;min-height:52px;background:rgba(255,255,255,.03);border-radius:10px;padding:6px">
+          <div class="ad-lbl">Advertisement</div>
+          <ins class="adsbygoogle" style="display:inline-block;width:300px;height:50px;max-width:100%" data-ad-client="ca-pub-YOUR_PUB_ID" data-ad-slot="YOUR_SLOT_MATH_GO"></ins>
+        </div>
+        <button class="panel-btn panel-btn--primary" id="btnRestart">🔄 Play Again</button>
+        <button class="share-btn" id="btnShare">📤 Share My Score</button>
+        <a href="../index.html" class="panel-link">🏠 Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANSWER + NUMPAD SECTION -->
+  <div class="answer-section" id="answerSection" style="display:none">
+    <input type="number" id="real-input" inputmode="numeric" pattern="[0-9\-]*" tabindex="-1" aria-hidden="true" autocomplete="off">
+    <div class="answer-row">
+      <span class="answer-prompt">Answer =</span>
+      <span class="answer-val" id="answerVal">_</span>
+      <span class="answer-cursor" id="answerCursor"></span>
+      <button class="answer-submit" id="btnSubmit">✓ Enter</button>
+    </div>
+    <!-- NUMPAD — always visible, great for mobile, optional on desktop -->
+    <div class="numpad" role="group" aria-label="Number pad">
+      <button class="nk" data-k="7">7</button>
+      <button class="nk" data-k="8">8</button>
+      <button class="nk" data-k="9">9</button>
+      <button class="nk nk--del" data-k="del">⌫</button>
+      <button class="nk" data-k="4">4</button>
+      <button class="nk" data-k="5">5</button>
+      <button class="nk" data-k="6">6</button>
+      <button class="nk nk--neg" data-k="neg">±</button>
+      <button class="nk" data-k="1">1</button>
+      <button class="nk" data-k="2">2</button>
+      <button class="nk" data-k="3">3</button>
+      <button class="nk nk--ok" data-k="ok">✓</button>
+      <button class="nk nk--zero" data-k="0">0</button>
+      <button class="nk nk--clr" data-k="clr">CLR</button>
+      <button class="nk nk--del" data-k="-">−</button>
+    </div>
+    <div class="numpad-tip">💡 Tap number pad or use keyboard · Enter = submit</div>
+  </div>
+</div>
+
+<!-- Bottom fixed ad (shown after game over) -->
+<div id="ad-bottom">
+  <div class="ad-lbl">Advertisement</div>
+  <ins class="adsbygoogle" style="display:inline-block;width:728px;height:90px;max-width:100%" data-ad-client="ca-pub-YOUR_PUB_ID" data-ad-slot="YOUR_SLOT_MATH_BANNER"></ins>
+</div>
+
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/audio.js"></script>
+<script src="../assets/games/math.js"></script>
+<script src="../assets/js/cookie-consent.js" defer></script>
+<script>
+/* Math Trainer — UI controller + numpad */
+(function(){
+  var cur = '';
+
+  function refresh(){
+    var el=document.getElementById('answerVal');
+    el.textContent = cur==='' ? '_' : cur;
+  }
+
+  function submit(){
+    var n=parseInt(cur,10);
+    if(isNaN(n)) return;
+    if(window.MathGame && MathGame.submitAnswer) MathGame.submitAnswer(n);
+    cur=''; refresh();
+  }
+
+  // Number pad
+  document.querySelectorAll('.nk').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var k=btn.dataset.k;
+      if(k==='del'){  cur=cur.slice(0,-1); refresh(); }
+      else if(k==='clr'){ cur=''; refresh(); }
+      else if(k==='neg'){ cur=cur.startsWith('-')?cur.slice(1):'-'+cur; refresh(); }
+      else if(k==='ok'){ submit(); }
+      else if(k==='-'){ if(!cur){cur='-';refresh();} }
+      else if(cur.length<6){ cur+=k; refresh(); }
+    });
+  });
+
+  // Keyboard
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){submit();return;}
+    if(e.key==='Backspace'){cur=cur.slice(0,-1);refresh();return;}
+    if(e.key==='Escape'){document.getElementById('btnPause').click();return;}
+    if(/^[0-9]$/.test(e.key)&&cur.length<6){cur+=e.key;refresh();return;}
+    if(e.key==='-'&&!cur){cur='-';refresh();}
+  });
+
+  // Submit button
+  document.getElementById('btnSubmit').addEventListener('click',submit);
+
+  // Share
+  document.getElementById('btnShare').addEventListener('click',async function(){
+    var score=document.getElementById('goScore').textContent;
+    var text='🎈 I scored '+score+' in Math Trainer on Brain Trainer!\nhttps://braintrainer.pages.dev/games/math.html';
+    if(navigator.share){try{await navigator.share({title:'Math Trainer',text:text});}catch(e){}}
+    else{try{await navigator.clipboard.writeText(text);alert('Score copied! Share it anywhere 🎉');}catch(e){}}
+  });
+
+  // Load stats on start screen
+  try{
+    var gs=Storage.getGameStats('math');
+    document.getElementById('startBest').textContent   = gs.highScore||0;
+    document.getElementById('startCombo').textContent  = gs.bestCombo||0;
+    document.getElementById('startPlayed').textContent = gs.gamesPlayed||0;
+    document.getElementById('goBest').textContent      = gs.highScore||0;
+  }catch(e){}
+
+  // Button wiring — connect to MathGame if available
+  document.getElementById('btnStart').addEventListener('click',function(){
+    if(window.AudioManager) AudioManager.init();
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('answerSection').style.display='block';
+    if(window.MathGame) MathGame.start();
+  });
+
+  document.getElementById('btnPause').addEventListener('click',function(){
+    if(window.MathGame && MathGame.phase==='playing'){
+      MathGame.pause && MathGame.pause();
+      document.getElementById('pauseScreen').classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('btnResume').addEventListener('click',function(){
+    document.getElementById('pauseScreen').classList.add('hidden');
+    if(window.MathGame) MathGame.resume && MathGame.resume();
+  });
+
+  document.getElementById('btnRestart').addEventListener('click',function(){
+    document.getElementById('goScreen').classList.add('hidden');
+    document.getElementById('ad-bottom').style.display='none';
+    cur=''; refresh();
+    if(window.MathGame) MathGame.start();
+  });
+
+  document.getElementById('btnSnd').addEventListener('click',function(){
+    if(window.AudioManager && AudioManager.toggle) this.textContent = AudioManager.toggle() ? '🔊' : '🔇';
+  });
+
+  // MathGame callbacks
+  window.onMathUpdate = function(score, lives, level, combo){
+    document.getElementById('scoreEl').textContent = score;
+    document.getElementById('levelEl').textContent = level;
+    var h='❤️'.repeat(Math.max(0,lives))+'🖤'.repeat(Math.max(0,5-lives));
+    document.getElementById('livesEl').textContent = h;
+    var cel=document.getElementById('comboEl');
+    if(combo>1){cel.style.display='flex';document.getElementById('comboNum').textContent=combo;}
+    else{cel.style.display='none';}
+  };
+
+  window.onMathGameOver = function(score, best, level, combo, isNew){
+    document.getElementById('goScore').textContent = score;
+    document.getElementById('goBest').textContent  = best;
+    document.getElementById('goLevel').textContent = level;
+    document.getElementById('goCombo').textContent = combo;
+    document.getElementById('newBest').style.display = isNew ? 'inline-flex' : 'none';
+    document.getElementById('goScreen').classList.remove('hidden');
+    document.getElementById('answerSection').style.display='none';
+    document.getElementById('ad-bottom').style.display='block';
+    try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+    if(isNew && window._mathShowHSToast) _mathShowHSToast(score, best-1);
+  };
+
+  window.onMathStatus = function(msg, type){
+    var el=document.getElementById('statusMsg');
+    el.textContent=msg;
+    el.style.color=type==='error'?'#F43F5E':type==='success'?'#10B981':'#F0EBF8';
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  };
+
+  // Auto-pause on tab switch
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden && window.MathGame && MathGame.phase==='playing'){
+      MathGame.pause && MathGame.pause();
+      document.getElementById('pauseScreen').classList.remove('hidden');
+    }
+  });
+
+  // Save on unload
+  window.addEventListener('beforeunload',function(){
+    try{
+      if(window.MathGame && MathGame.phase==='playing' && MathGame.score>0){
+        Storage.updateGameStats('math',{score:MathGame.score,level:MathGame.level,lost:true});
+        Storage.history.addGame('Math Trainer',MathGame.score);
+      }
+    }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

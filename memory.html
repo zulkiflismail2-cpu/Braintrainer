@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A1A">
+  <meta name="description" content="Memory Trainer — Remember and recreate highlighted patterns on a 5×5 grid. Improve your short-term memory and visual recall.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://braintrainer.pages.dev/games/memory.html">
+  <meta property="og:title" content="Memory Trainer — Brain Trainer">
+  <meta property="og:description" content="Test and improve your visual memory with our pattern recall game.">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/games.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <title>Memory Trainer — Brain Trainer</title>
+  <script>
+    (function(){try{const t=localStorage.getItem('braintrainer-theme')||'system';const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();
+  </script>
+
+  <style>
+    /* ── Memory page layout ── */
+    .memory-page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(ellipse at top, rgba(124,58,237,0.12) 0%, transparent 60%), var(--bg-base);
+    }
+
+    /* ── Game area ── */
+    .memory-game-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-6) var(--space-4);
+      gap: var(--space-6);
+    }
+
+    /* ── Status message ── */
+    .memory-status {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      min-height: 2.5rem;
+    }
+    .memory-status__text {
+      font-family: var(--font-display);
+      font-size: clamp(var(--text-sm), 2vw, var(--text-lg));
+      font-weight: var(--weight-semi);
+      color: var(--text-secondary);
+      text-align: center;
+      transition: color var(--duration-base);
+    }
+    .memory-status__text.status--success { color: var(--color-success); }
+    .memory-status__text.status--error   { color: var(--color-error); }
+    .memory-status__text.status--prompt  { color: var(--color-primary-light); }
+
+    /* ── Idle overlay ── */
+    .memory-idle {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px);
+      border-radius: var(--radius-2xl);
+      z-index: 10;
+      padding: var(--space-8);
+    }
+    .memory-idle.hidden { display: none; }
+    .memory-idle__title {
+      font-family: var(--font-display);
+      font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl));
+      font-weight: var(--weight-black);
+      color: white;
+      text-align: center;
+    }
+    .memory-idle__sub { color: rgba(255,255,255,0.7); font-size: var(--text-sm); text-align: center; }
+
+    /* ── Grid wrapper ── */
+    .memory-grid-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: min(500px, 90vw);
+    }
+
+    /* ── Submit button ── */
+    .memory-submit {
+      display: none;
+    }
+    .phase-selecting .memory-submit { display: flex; }
+
+    /* ── Pause overlay ── */
+    .pause-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-overlay);
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+    .pause-overlay.show { display: flex; }
+    .pause-overlay__title { font-family: var(--font-display); font-size: var(--text-4xl); font-weight: var(--weight-black); color: white; }
+    .pause-overlay__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; justify-content: center; }
+  </style>
+  <meta property="og:image" content="https://braintrainer.pages.dev/assets/images/og-memory.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://braintrainer.pages.dev/assets/images/og-memory.png">
+</head>
+<body class="memory-page">
+
+<!-- How to Play Modal -->
+<div id="how-to-play-modal" class="modal-backdrop" role="dialog" aria-labelledby="htp-title" aria-modal="true">
+  <div class="modal">
+    <div class="modal__header">
+      <div>
+        <div style="font-size:2.5rem;margin-bottom:var(--space-2)">🧠</div>
+        <h2 class="modal__title" id="htp-title">How to Play</h2>
+        <p style="color:var(--text-muted);font-size:var(--text-sm);margin-top:var(--space-1)">Memory Trainer</p>
+      </div>
+    </div>
+    <div class="modal__body">
+      <div class="how-to-play-steps">
+        <div class="how-to-play-step">
+          <div class="how-to-play-step__num">1</div>
+          <div class="how-to-play-step__content">
+            <div class="how-to-play-step__title">Watch the Pattern</div>
+            <div class="how-to-play-step__desc">Some boxes will light up on the grid. You have <strong>10 seconds</strong> to memorise their positions.</div>
+          </div>
+        </div>
+        <div class="how-to-play-step">
+          <div class="how-to-play-step__num">2</div>
+          <div class="how-to-play-step__content">
+            <div class="how-to-play-step__title">Remember & Click</div>
+            <div class="how-to-play-step__desc">When the pattern disappears, click the <strong>same boxes</strong> you remember from memory.</div>
+          </div>
+        </div>
+        <div class="how-to-play-step">
+          <div class="how-to-play-step__num">3</div>
+          <div class="how-to-play-step__content">
+            <div class="how-to-play-step__title">Win Brain Points</div>
+            <div class="how-to-play-step__desc">Correct answers earn <strong>Brain Points</strong> and advance your level. Wrong answers cost one life.</div>
+          </div>
+        </div>
+        <div class="how-to-play-step">
+          <div class="how-to-play-step__num">4</div>
+          <div class="how-to-play-step__content">
+            <div class="how-to-play-step__title">5 Lives</div>
+            <div class="how-to-play-step__desc">You have <strong>5 lives (❤️❤️❤️❤️❤️)</strong>. The pattern gets more complex with each level. How far can you go?</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-xl);padding:var(--space-4);margin-top:var(--space-2)">
+        <div style="font-size:var(--text-sm);color:var(--text-secondary)">
+          💡 <strong>Tip:</strong> After a wrong answer, the correct pattern will be shown again for 5 seconds. Use that time to memorise it.
+        </div>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button id="btn-modal-start" class="btn btn--primary btn--lg" style="flex:1">🚀 Start Game</button>
+      <button id="btn-modal-later" class="btn btn--ghost">Maybe Later</button>
+      <button id="btn-modal-never" class="btn btn--ghost btn--sm" style="font-size:var(--text-xs);color:var(--text-muted)">Don't show again</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pause Overlay -->
+<div id="pause-overlay" class="pause-overlay" role="dialog" aria-label="Game paused" aria-modal="true">
+  <div style="font-size:4rem" aria-hidden="true">⏸</div>
+  <div class="pause-overlay__title">Paused</div>
+  <div class="pause-overlay__actions">
+    <button id="btn-resume" class="btn btn--primary btn--lg" onclick="document.getElementById('btn-pause').click()">▶ Resume</button>
+    <a href="../index.html" class="btn btn--ghost btn--lg">🏠 Home</a>
+  </div>
+</div>
+
+<!-- Game Over Screen -->
+<div id="game-over-screen" class="game-over-screen" role="dialog" aria-labelledby="go-title" aria-modal="true">
+  <div class="game-over-card">
+    <div id="go-high-score-banner" class="new-high-score hidden" aria-label="New high score!">🏆 New High Score!</div>
+    <div class="game-over-card__title" id="go-title">Game Over</div>
+    <div class="game-over-card__subtitle">Great effort! Here's how you did:</div>
+
+    <div class="game-over-stats">
+      <div class="game-over-stat game-over-stat--highlight">
+        <div class="game-over-stat__value" id="go-score">0</div>
+        <div class="game-over-stat__label">Final Score</div>
+      </div>
+      <div class="game-over-stat">
+        <div class="game-over-stat__value" id="go-high-score">0</div>
+        <div class="game-over-stat__label">Best Score</div>
+      </div>
+      <div class="game-over-stat">
+        <div class="game-over-stat__value" id="go-bp">0</div>
+        <div class="game-over-stat__label">🧠 Brain Points</div>
+      </div>
+      <div class="game-over-stat">
+        <div class="game-over-stat__value" id="go-accuracy">0%</div>
+        <div class="game-over-stat__label">Accuracy</div>
+      </div>
+      <div class="game-over-stat">
+        <div class="game-over-stat__value" id="go-streak">0</div>
+        <div class="game-over-stat__label">Best Streak</div>
+      </div>
+      <div class="game-over-stat">
+        <div class="game-over-stat__value" id="go-level">1</div>
+        <div class="game-over-stat__label">Level Reached</div>
+      </div>
+    </div>
+
+    <div class="game-over-actions">
+      <button id="btn-play-again" class="btn btn--primary btn--lg" style="flex:1">🔄 Play Again</button>
+      <button id="btn-home" class="btn btn--ghost btn--lg">🏠 Home</button>
+      <button id="btn-stats" class="btn btn--ghost btn--lg">📊 Stats</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TOP BAR ══ -->
+<header class="game-topbar" role="banner">
+  <div class="game-topbar__left">
+    <a href="../index.html" class="game-topbar__logo" aria-label="Back to Brain Trainer home">
+      <div class="game-topbar__logo-icon" aria-hidden="true">🧠</div>
+      <span class="game-topbar__logo-name">Brain Trainer</span>
+    </a>
+    <nav aria-label="Breadcrumb" class="breadcrumb" style="display:none">
+      <a href="../index.html">Home</a>
+      <span class="breadcrumb__sep" aria-hidden="true">›</span>
+      <span class="breadcrumb__current">Memory Trainer</span>
+    </nav>
+  </div>
+
+  <div class="game-topbar__center">
+    <!-- Lives -->
+    <div id="lives-display" class="lives-display" aria-label="5 of 5 lives remaining" role="status">
+      <span class="life-heart" aria-hidden="true">❤️</span>
+      <span class="life-heart" aria-hidden="true">❤️</span>
+      <span class="life-heart" aria-hidden="true">❤️</span>
+      <span class="life-heart" aria-hidden="true">❤️</span>
+      <span class="life-heart" aria-hidden="true">❤️</span>
+    </div>
+
+    <!-- Countdown Ring -->
+    <div class="countdown-ring" id="countdown-ring" aria-label="Time remaining" role="timer">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+        <circle class="countdown-ring__track" cx="28" cy="28" r="24"/>
+        <circle id="countdown-fill" class="countdown-ring__fill" cx="28" cy="28" r="24"
+                stroke-dasharray="150.8" stroke-dashoffset="0"/>
+      </svg>
+      <div id="countdown-number" class="countdown-ring__number" aria-live="polite">—</div>
+    </div>
+
+    <!-- Streak -->
+    <div id="streak-display" class="streak-display" aria-live="polite" style="display:none">🔥 0</div>
+  </div>
+
+  <div class="game-topbar__right">
+    <!-- Scores -->
+    <div class="stat-pill">
+      <span class="stat-pill__label">Score</span>
+      <span class="stat-pill__value score-display" id="score-value" aria-live="polite">0</span>
+    </div>
+    <div class="stat-pill" style="display:none" id="high-score-pill">
+      <span class="stat-pill__label">Best</span>
+      <span class="stat-pill__value" id="high-score-value">0</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-pill__label">Level</span>
+      <span class="stat-pill__value" id="level-value" aria-live="polite">1</span>
+    </div>
+
+    <!-- Controls -->
+    <button id="btn-pause" class="btn--icon" aria-label="Pause game" title="Pause (Space)">⏸</button>
+    <button id="btn-restart" class="btn--icon" aria-label="Restart game" title="Restart">🔄</button>
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle theme" title="Toggle theme">☀️</button>
+    <button id="btn-music" class="btn--icon" aria-label="Toggle music" title="Toggle music">🎵</button>
+    <button id="btn-sfx" class="btn--icon" aria-label="Toggle sound effects" title="Toggle sound effects">🔊</button>
+    <button id="btn-fullscreen" class="btn--icon" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button>
+    <a href="../index.html" class="btn--icon" aria-label="Go home" title="Home">🏠</a>
+  </div>
+</header>
+
+<!-- ══ GAME AREA ══ -->
+<main id="main-content" class="memory-game-area" role="main" aria-label="Memory Trainer game">
+
+  <!-- Status message -->
+  <div class="memory-status" role="status" aria-live="polite">
+    <p class="memory-status__text" id="status-message">Press Start to begin your memory challenge!</p>
+  </div>
+
+  <!-- Grid wrapper -->
+  <div class="memory-grid-wrapper">
+    <!-- Idle Overlay -->
+    <div id="idle-overlay" class="memory-idle" aria-label="Game start screen">
+      <div style="font-size:3rem" aria-hidden="true">🧠</div>
+      <div class="memory-idle__title">Memory Trainer</div>
+      <div class="memory-idle__sub">Remember the highlighted boxes, then recreate the pattern from memory.</div>
+      <button id="btn-start" class="btn btn--primary btn--xl">🚀 Start Game</button>
+      <div style="display:flex;gap:var(--space-4);flex-wrap:wrap;justify-content:center;margin-top:var(--space-2)">
+        <div class="stat-pill">
+          <span class="stat-pill__label">Best Score</span>
+          <span class="stat-pill__value" id="idle-high-score-value">0</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-pill__label">5 Lives</span>
+          <span class="stat-pill__value">❤️❤️❤️❤️❤️</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- The Grid -->
+    <div id="memory-grid" class="memory-grid" role="grid" aria-label="Memory pattern grid" aria-describedby="status-message">
+      <!-- Cells injected by JS -->
+    </div>
+  </div>
+
+  <!-- Submit button (shown during selection phase) -->
+  <button id="btn-submit" class="btn btn--primary btn--lg memory-submit" aria-label="Submit answer">
+    ✅ Submit Answer
+  </button>
+
+  <!-- Game info pills (below grid) -->
+  <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center">
+    <div class="badge badge--memory">🧠 Brain Points: <span data-profile-bp>0</span></div>
+    <div class="badge badge--secondary">⚡ Level <span id="level-badge">1</span></div>
+  </div>
+
+</main>
+
+<!-- Scripts -->
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/audio.js"></script>
+<script src="../assets/js/achievements.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/games/memory.js"></script>
+
+<script>
+  // Hide idle overlay when game starts (triggered from memory.js via phase change)
+  // Sync level badge
+  const origUpdateHUD = MemoryGame && MemoryGame.init;
+  document.addEventListener('DOMContentLoaded', () => {
+    // Show best score in topbar
+    const gs = Storage.getGameStats('memory');
+    const hsPill = document.getElementById('high-score-pill');
+    if (hsPill && gs.highScore > 0) hsPill.style.display = 'flex';
+
+    // Hide idle overlay on start
+    const idleOverlay = document.getElementById('idle-overlay');
+    const btnStart = document.getElementById('btn-start');
+    if (btnStart && idleOverlay) {
+      btnStart.addEventListener('click', () => {
+        idleOverlay.classList.add('hidden');
+      }, { once: false });
+    }
+    document.getElementById('btn-modal-start')?.addEventListener('click', () => {
+      idleOverlay?.classList.add('hidden');
+    });
+  });
+</script>
+
+  <script src="../assets/js/cookie-consent.js" defer>
+  // Auto-save on page close
+  window.addEventListener('beforeunload', function() {
+    try {
+      var s = window.MemoryGame && MemoryGame.getState ? MemoryGame.getState() : null;
+      if (s && s.score > 0 && s.phase !== 'gameover') {
+        Storage.updateGameStats('memory', { score: s.score, level: s.level, lost: true });
+        Storage.history.addGame('Memory Trainer', s.score);
+      }
+    } catch(e) {}
+  });
+  // Auto-pause on tab switch
+  document.addEventListener('visibilitychange', function() {
+    try { if (document.hidden && window.MemoryGame) MemoryGame.pause && MemoryGame.pause(); } catch(e) {}
+  });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Core pages -->
+  <url><loc>https://braintrainer.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://braintrainer.pages.dev/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://braintrainer.pages.dev/contact.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://braintrainer.pages.dev/faq.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://braintrainer.pages.dev/privacy-policy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://braintrainer.pages.dev/terms-and-conditions.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+
+  <!-- Games -->
+  <url><loc>https://braintrainer.pages.dev/games/memory.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://braintrainer.pages.dev/games/math.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://braintrainer.pages.dev/games/attention.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://braintrainer.pages.dev/games/vocabulary.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+
+  <!-- Benefits -->
+  <url><loc>https://braintrainer.pages.dev/benefits/memory-benefits.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/benefits/math-benefits.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/benefits/attention-benefits.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/benefits/vocabulary-benefits.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- Blog -->
+  <url><loc>https://braintrainer.pages.dev/blog/improve-memory.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/blog/brain-training-benefits.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/blog/improve-attention.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/blog/mental-math-tips.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://braintrainer.pages.dev/blog/vocabulary-improvement.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+
+  <!-- App sections -->
+  <url><loc>https://braintrainer.pages.dev/profile/</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://braintrainer.pages.dev/leaderboard/</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://braintrainer.pages.dev/settings/</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
+
+
+  <!-- New pages -->
+  <url><loc>https://braintrainer.pages.dev/games/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://braintrainer.pages.dev/blog/</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+</urlset>

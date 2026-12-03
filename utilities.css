@@ -1,0 +1,339 @@
+/* ============================================================
+   BRAIN TRAINER — UTILITIES CSS
+   Global utility helpers not covered elsewhere
+   ============================================================ */
+
+/* ── Text utilities ── */
+.text-primary   { color: var(--text-primary) !important; }
+.text-secondary { color: var(--text-secondary) !important; }
+.text-muted     { color: var(--text-muted) !important; }
+.text-success   { color: var(--color-success) !important; }
+.text-error     { color: var(--color-error) !important; }
+.text-warning   { color: var(--color-warning) !important; }
+.text-accent    { color: var(--color-accent) !important; }
+.text-brand     { color: var(--color-primary-light) !important; }
+
+/* ── Font size utilities ── */
+.text-xs  { font-size: var(--text-xs) !important; }
+.text-sm  { font-size: var(--text-sm) !important; }
+.text-base{ font-size: var(--text-base) !important; }
+.text-lg  { font-size: var(--text-lg) !important; }
+.text-xl  { font-size: var(--text-xl) !important; }
+.text-2xl { font-size: var(--text-2xl) !important; }
+.text-3xl { font-size: var(--text-3xl) !important; }
+
+/* ── Font weight utilities ── */
+.font-regular { font-weight: var(--weight-regular) !important; }
+.font-medium  { font-weight: var(--weight-medium) !important; }
+.font-semi    { font-weight: var(--weight-semi) !important; }
+.font-bold    { font-weight: var(--weight-bold) !important; }
+.font-extra   { font-weight: var(--weight-extra) !important; }
+.font-black   { font-weight: var(--weight-black) !important; }
+.font-display { font-family: var(--font-display) !important; }
+.font-mono    { font-family: var(--font-mono) !important; }
+
+/* ── Spacing utilities ── */
+.mt-0  { margin-top: 0 !important; }
+.mt-2  { margin-top: var(--space-2) !important; }
+.mt-3  { margin-top: var(--space-3) !important; }
+.mt-4  { margin-top: var(--space-4) !important; }
+.mt-5  { margin-top: var(--space-5) !important; }
+.mt-6  { margin-top: var(--space-6) !important; }
+.mt-8  { margin-top: var(--space-8) !important; }
+.mt-10 { margin-top: var(--space-10) !important; }
+.mt-12 { margin-top: var(--space-12) !important; }
+
+.mb-0  { margin-bottom: 0 !important; }
+.mb-2  { margin-bottom: var(--space-2) !important; }
+.mb-3  { margin-bottom: var(--space-3) !important; }
+.mb-4  { margin-bottom: var(--space-4) !important; }
+.mb-5  { margin-bottom: var(--space-5) !important; }
+.mb-6  { margin-bottom: var(--space-6) !important; }
+.mb-8  { margin-bottom: var(--space-8) !important; }
+.mb-10 { margin-bottom: var(--space-10) !important; }
+
+.pt-0  { padding-top: 0 !important; }
+.pb-0  { padding-bottom: 0 !important; }
+
+/* ── Display utilities ── */
+.block        { display: block !important; }
+.inline       { display: inline !important; }
+.inline-flex  { display: inline-flex !important; }
+.inline-block { display: inline-block !important; }
+.grid-auto    { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-5); }
+
+/* ── Border radius utilities ── */
+.rounded-sm   { border-radius: var(--radius-sm) !important; }
+.rounded-md   { border-radius: var(--radius-md) !important; }
+.rounded-lg   { border-radius: var(--radius-lg) !important; }
+.rounded-xl   { border-radius: var(--radius-xl) !important; }
+.rounded-2xl  { border-radius: var(--radius-2xl) !important; }
+.rounded-full { border-radius: var(--radius-full) !important; }
+
+/* ── Background utilities ── */
+.bg-base     { background-color: var(--bg-base) !important; }
+.bg-surface  { background-color: var(--bg-surface) !important; }
+.bg-elevated { background-color: var(--bg-elevated) !important; }
+.bg-overlay  { background-color: var(--bg-overlay) !important; }
+
+/* ── Border utilities ── */
+.border       { border: 1px solid var(--border-base) !important; }
+.border-base  { border-color: var(--border-base) !important; }
+.border-brand { border-color: var(--border-brand) !important; }
+.border-top   { border-top: 1px solid var(--border-base) !important; }
+.border-bottom{ border-bottom: 1px solid var(--border-base) !important; }
+
+/* ── Overflow utilities ── */
+.overflow-hidden { overflow: hidden !important; }
+.overflow-auto   { overflow: auto !important; }
+.overflow-x-auto { overflow-x: auto !important; }
+
+/* ── Position utilities ── */
+.relative { position: relative !important; }
+.absolute { position: absolute !important; }
+.fixed    { position: fixed !important; }
+.sticky   { position: sticky !important; }
+
+/* ── Flex utilities ── */
+.flex-1    { flex: 1 !important; }
+.flex-none { flex: none !important; }
+.flex-wrap { flex-wrap: wrap !important; }
+.items-center  { align-items: center !important; }
+.items-start   { align-items: flex-start !important; }
+.items-end     { align-items: flex-end !important; }
+.justify-center  { justify-content: center !important; }
+.justify-between { justify-content: space-between !important; }
+.justify-end     { justify-content: flex-end !important; }
+
+/* ── Width / Height utilities ── */
+.w-full  { width: 100% !important; }
+.h-full  { height: 100% !important; }
+.min-w-0 { min-width: 0 !important; }
+.max-w-prose { max-width: 72ch !important; }
+.max-w-screen-md { max-width: var(--container-md) !important; }
+.max-w-screen-lg { max-width: var(--container-lg) !important; }
+.mx-auto { margin-inline: auto !important; }
+
+/* ── Opacity ── */
+.opacity-0  { opacity: 0 !important; }
+.opacity-50 { opacity: 0.5 !important; }
+.opacity-75 { opacity: 0.75 !important; }
+
+/* ── Pointer ── */
+.cursor-pointer { cursor: pointer !important; }
+.cursor-default { cursor: default !important; }
+.pointer-none   { pointer-events: none !important; }
+.pointer-auto   { pointer-events: auto !important; }
+
+/* ── Select ── */
+.select-none { user-select: none !important; }
+.select-all  { user-select: all !important; }
+
+/* ── Truncate ── */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Shadow utilities ── */
+.shadow-none { box-shadow: none !important; }
+.shadow-sm   { box-shadow: var(--shadow-sm) !important; }
+.shadow-md   { box-shadow: var(--shadow-md) !important; }
+.shadow-lg   { box-shadow: var(--shadow-lg) !important; }
+.shadow-glow { box-shadow: var(--shadow-glow) !important; }
+
+/* ── Z-index utilities ── */
+.z-0    { z-index: 0 !important; }
+.z-10   { z-index: 10 !important; }
+.z-20   { z-index: 20 !important; }
+.z-50   { z-index: 50 !important; }
+.z-100  { z-index: 100 !important; }
+
+/* ── Transition utilities ── */
+.transition        { transition: all var(--duration-base) var(--ease-in-out) !important; }
+.transition-fast   { transition: all var(--duration-fast) var(--ease-out) !important; }
+.transition-slow   { transition: all var(--duration-slow) var(--ease-out) !important; }
+.transition-none   { transition: none !important; }
+
+/* ── Focus utilities ── */
+.focus-ring:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Gradient text utility ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-light), var(--color-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Responsive show/hide ── */
+.hide-mobile  { display: none !important; }
+.show-mobile  { display: block !important; }
+@media (min-width: 768px) {
+  .hide-mobile { display: block !important; }
+  .show-mobile { display: none !important; }
+  .hide-tablet { display: none !important; }
+  .show-tablet { display: block !important; }
+}
+@media (min-width: 1024px) {
+  .hide-desktop { display: none !important; }
+  .show-desktop { display: block !important; }
+  .hide-tablet  { display: block !important; }
+}
+
+/* ── Skip link (accessibility) ── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-2) var(--space-4);
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  text-decoration: none;
+  z-index: 9999;
+  transition: top var(--duration-fast);
+}
+
+.skip-link:focus { top: 0; }
+
+/* ── Keyboard nav focus ring (added to html element) ── */
+.keyboard-nav *:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* ── Game phase helpers ── */
+[data-phase="idle"]       .phase-playing,
+[data-phase="idle"]       .phase-paused   { display: none; }
+[data-phase="playing"]    .phase-idle,
+[data-phase="playing"]    .phase-paused   { display: none; }
+[data-phase="paused"]     .phase-idle,
+[data-phase="paused"]     .phase-playing  { display: none; }
+[data-phase="gameover"]   .phase-idle,
+[data-phase="gameover"]   .phase-playing  { display: none; }
+
+/* ── Custom scrollbar for code blocks ── */
+.code-block {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── Visually outlined section separator ── */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-10);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-base);
+}
+
+/* ── Notification dot ── */
+.notif-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-error);
+  border: 2px solid var(--bg-base);
+}
+
+/* ── Pulse ring effect (for live indicators) ── */
+.pulse-ring {
+  position: relative;
+}
+
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0;
+  animation: ripple 2s ease-out infinite;
+}
+
+/* ── Glassmorphism card ── */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-2xl);
+}
+
+/* ── Number display (for scores, counters) ── */
+.number-display {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+/* ── Info tooltip wrapper ── */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-base);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  color: var(--text-primary);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-fast);
+  z-index: var(--z-tooltip);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-tooltip]:hover::after,
+[data-tooltip]:focus-visible::after {
+  opacity: 1;
+}

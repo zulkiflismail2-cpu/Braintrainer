@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0A1A">
+  <meta name="description" content="Vocabulary Trainer — Drag and drop words into alphabetical order to improve your vocabulary and language skills.">
+  <link rel="canonical" href="https://braintrainer.pages.dev/games/vocabulary.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon/favicon.svg">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="../assets/css/animations.css">
+  <link rel="stylesheet" href="../assets/css/games.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <title>Vocabulary Trainer — Brain Trainer</title>
+  <script>(function(){try{const t=localStorage.getItem('braintrainer-theme')||'system';const dark=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches);document.documentElement.setAttribute('data-theme',dark?'dark':'light');}catch(e){}})();</script>
+  <style>
+    .vocab-page { min-height:100vh; display:flex; flex-direction:column; }
+    .vocab-game-area { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:var(--space-6) var(--space-4); gap:var(--space-5); position:relative; }
+    .idle-overlay { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-4); background:rgba(0,0,0,0.55); backdrop-filter:blur(6px); z-index:10; text-align:center; padding:var(--space-8); border-radius:0; }
+    .idle-overlay.hidden { display:none; }
+    .idle-title { font-family:var(--font-display); font-size:clamp(2rem,5vw,3.5rem); font-weight:900; color:white; }
+    .pause-overlay { display:none; position:fixed; inset:0; z-index:var(--z-overlay); background:rgba(0,0,0,0.8); backdrop-filter:blur(8px); align-items:center; justify-content:center; flex-direction:column; gap:var(--space-6); }
+    .pause-overlay.show { display:flex; }
+    .vocab-instruction { font-size:var(--text-sm); color:var(--text-muted); text-align:center; max-width:50ch; }
+  </style>
+  <meta property="og:image" content="https://braintrainer.pages.dev/assets/images/og-vocabulary.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://braintrainer.pages.dev/assets/images/og-vocabulary.png">
+</head>
+<body class="vocab-page vocab-bg">
+
+<!-- How to Play -->
+<div id="how-to-play-modal" class="modal-backdrop" role="dialog" aria-labelledby="htp-title" aria-modal="true">
+  <div class="modal">
+    <div class="modal__header">
+      <div><div style="font-size:2.5rem;margin-bottom:var(--space-2)">📚</div>
+      <h2 class="modal__title" id="htp-title">How to Play</h2>
+      <p style="color:var(--text-muted);font-size:var(--text-sm)">Vocabulary Trainer</p></div>
+    </div>
+    <div class="modal__body">
+      <div class="how-to-play-steps">
+        <div class="how-to-play-step"><div class="how-to-play-step__num">1</div><div class="how-to-play-step__content"><div class="how-to-play-step__title">See the Words</div><div class="how-to-play-step__desc">A set of words appears in random order on the screen.</div></div></div>
+        <div class="how-to-play-step"><div class="how-to-play-step__num">2</div><div class="how-to-play-step__content"><div class="how-to-play-step__title">Drag to Sort</div><div class="how-to-play-step__desc"><strong>Drag and drop</strong> the word tiles to arrange them in <strong>ascending alphabetical order</strong> (A → Z).</div></div></div>
+        <div class="how-to-play-step"><div class="how-to-play-step__num">3</div><div class="how-to-play-step__content"><div class="how-to-play-step__title">Submit Before Time Runs Out</div><div class="how-to-play-step__desc">You have exactly <strong>15 seconds</strong>. Press <strong>Check Answer</strong> when you're ready.</div></div></div>
+        <div class="how-to-play-step"><div class="how-to-play-step__num">4</div><div class="how-to-play-step__content"><div class="how-to-play-step__title">Earn Stars</div><div class="how-to-play-step__desc">Correct answers earn <strong>⭐ Stars</strong>. Faster answers earn more! Wrong answers or time-outs cost a life.</div></div></div>
+      </div>
+      <div style="background:rgba(124,58,237,0.08);border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius-xl);padding:var(--space-4);margin-top:var(--space-2)">
+        <div style="font-size:var(--text-sm);color:var(--text-secondary)">💡 <strong>Tip:</strong> Use the <strong>ℹ</strong> button on each word to see its meaning. Keyboard users can press ↑ ↓ to reorder.</div>
+      </div>
+    </div>
+    <div class="modal__footer">
+      <button id="btn-modal-start" class="btn btn--primary btn--lg" style="flex:1">🚀 Start Game</button>
+      <button id="btn-modal-later" class="btn btn--ghost">Later</button>
+      <button id="btn-modal-never" class="btn btn--ghost btn--sm" style="font-size:var(--text-xs);color:var(--text-muted)">Don't show again</button>
+    </div>
+  </div>
+</div>
+
+<!-- Antonym Reveal Card -->
+<div id="antonym-reveal" class="antonym-reveal" role="dialog" aria-label="Word of the day — antonym pair" aria-modal="true">
+  <div class="antonym-card">
+    <div class="antonym-card__title">💡 Did you know?</div>
+    <div style="font-size:var(--text-sm);color:var(--text-muted);margin-bottom:var(--space-4)">These words are opposites:</div>
+    <div class="antonym-pair">
+      <span class="antonym-pair__word--a"></span>
+      <span class="antonym-pair__arrow">↔</span>
+      <span class="antonym-pair__word--b"></span>
+    </div>
+    <button data-antonym-continue class="btn btn--primary" style="margin-top:var(--space-6)">Continue →</button>
+  </div>
+</div>
+
+<!-- Pause -->
+<div id="pause-overlay" class="pause-overlay">
+  <div style="font-size:4rem">⏸</div>
+  <div style="font-family:var(--font-display);font-size:var(--text-4xl);font-weight:900;color:white">Paused</div>
+  <div style="display:flex;gap:var(--space-3)">
+    <button class="btn btn--primary btn--lg" onclick="document.getElementById('btn-pause').click()">▶ Resume</button>
+    <a href="../index.html" class="btn btn--ghost btn--lg">🏠 Home</a>
+  </div>
+</div>
+
+<!-- Game Over -->
+<div id="game-over-screen" class="game-over-screen" role="dialog" aria-modal="true">
+  <div class="game-over-card">
+    <div id="go-high-score-banner" class="new-high-score hidden">🏆 New High Score!</div>
+    <div class="game-over-card__title">Game Over!</div>
+    <div class="game-over-card__subtitle">Here's your vocabulary performance:</div>
+    <div class="game-over-stats">
+      <div class="game-over-stat game-over-stat--highlight"><div class="game-over-stat__value" id="go-score">0</div><div class="game-over-stat__label">Final Score</div></div>
+      <div class="game-over-stat"><div class="game-over-stat__value" id="go-high-score">0</div><div class="game-over-stat__label">Best Score</div></div>
+      <div class="game-over-stat"><div class="game-over-stat__value" id="go-stars">0</div><div class="game-over-stat__label">⭐ Stars Earned</div></div>
+      <div class="game-over-stat"><div class="game-over-stat__value" id="go-accuracy">0%</div><div class="game-over-stat__label">Accuracy</div></div>
+      <div class="game-over-stat"><div class="game-over-stat__value" id="go-streak">0</div><div class="game-over-stat__label">Best Streak</div></div>
+      <div class="game-over-stat"><div class="game-over-stat__value" id="go-level">1</div><div class="game-over-stat__label">Level Reached</div></div>
+    </div>
+    <div class="game-over-actions">
+      <button id="btn-play-again" class="btn btn--primary btn--lg" style="flex:1">🔄 Play Again</button>
+      <button id="btn-home" class="btn btn--ghost btn--lg">🏠 Home</button>
+      <button id="btn-stats" class="btn btn--ghost btn--lg">📊 Stats</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<header class="game-topbar">
+  <div class="game-topbar__left">
+    <a href="../index.html" class="game-topbar__logo"><div class="game-topbar__logo-icon">🧠</div><span class="game-topbar__logo-name">Brain Trainer</span></a>
+  </div>
+  <div class="game-topbar__center">
+    <div id="lives-display" class="lives-display" role="status">
+      <span class="life-heart">❤️</span><span class="life-heart">❤️</span><span class="life-heart">❤️</span><span class="life-heart">❤️</span><span class="life-heart">❤️</span>
+    </div>
+    <!-- Timer ring -->
+    <div class="countdown-ring" aria-label="Time remaining" role="timer">
+      <svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+        <circle class="countdown-ring__track" cx="28" cy="28" r="24"/>
+        <circle id="timer-fill" class="countdown-ring__fill" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"/>
+      </svg>
+      <div id="timer-number" class="countdown-ring__number" aria-live="polite">15</div>
+    </div>
+    <div id="stars-display" class="stars-display" aria-live="polite">⭐ 0</div>
+  </div>
+  <div class="game-topbar__right">
+    <div class="stat-pill"><span class="stat-pill__label">Score</span><span class="stat-pill__value" id="score-value">0</span></div>
+    <div class="stat-pill"><span class="stat-pill__label">Best</span><span class="stat-pill__value" id="high-score-value">0</span></div>
+    <div class="stat-pill"><span class="stat-pill__label">Level</span><span class="stat-pill__value" id="level-value">1</span></div>
+    <button id="btn-pause" class="btn--icon">⏸</button>
+    <button id="btn-restart" class="btn--icon">🔄</button>
+    <button class="theme-toggle" data-theme-toggle>☀️</button>
+    <button id="btn-music" class="btn--icon">🎵</button>
+    <button id="btn-sfx" class="btn--icon">🔊</button>
+    <button id="btn-fullscreen" class="btn--icon">⛶</button>
+    <a href="../index.html" class="btn--icon">🏠</a>
+  </div>
+</header>
+
+<!-- GAME AREA -->
+<main id="main-content" class="vocab-game-area" role="main" aria-label="Vocabulary Trainer game">
+  <!-- Idle overlay -->
+  <div id="idle-overlay" class="idle-overlay">
+    <div style="font-size:3rem">📚</div>
+    <div class="idle-title">Vocabulary Trainer</div>
+    <div style="color:rgba(255,255,255,0.7);font-size:var(--text-sm);max-width:40ch">Drag and drop words into ascending alphabetical order (A→Z) before the 15-second timer runs out.</div>
+    <button id="btn-start" class="btn btn--primary btn--xl">🚀 Start Game</button>
+    <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;justify-content:center">
+      <div class="stat-pill"><span class="stat-pill__label">Best Score</span><span class="stat-pill__value" id="idle-high-score">0</span></div>
+      <div class="stat-pill"><span class="stat-pill__label">Timer</span><span class="stat-pill__value">15s</span></div>
+    </div>
+  </div>
+
+  <!-- Level indicator -->
+  <div style="font-size:var(--text-xs);color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em" aria-live="polite" id="difficulty-label"></div>
+
+  <!-- Word tiles -->
+  <div id="vocab-words" class="vocab-words" role="list" aria-label="Words to sort — drag to reorder">
+    <!-- Tiles injected by JS -->
+  </div>
+
+  <!-- Instruction -->
+  <p class="vocab-instruction" role="status">Arrange the words in <strong>A → Z</strong> alphabetical order, then press <strong>Check Answer</strong>.</p>
+
+  <!-- Submit -->
+  <button id="btn-submit" class="btn btn--primary btn--xl">✅ Check Answer</button>
+
+  <!-- Keyboard hint -->
+  <div style="font-size:var(--text-xs);color:var(--text-muted);text-align:center">
+    Keyboard: <kbd style="background:var(--bg-elevated);border:1px solid var(--border-base);border-radius:4px;padding:2px 6px">↑↓</kbd> to reorder &nbsp;·&nbsp; <kbd style="background:var(--bg-elevated);border:1px solid var(--border-base);border-radius:4px;padding:2px 6px">Enter</kbd> to submit
+  </div>
+</main>
+
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/audio.js"></script>
+<script src="../assets/js/achievements.js"></script>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/games/vocabulary.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const gs = Storage.getGameStats('vocabulary');
+    const el = document.getElementById('idle-high-score');
+    if (el) el.textContent = gs.highScore || 0;
+  });
+</script>
+
+  <script src="../assets/js/cookie-consent.js" defer>
+  window.addEventListener('beforeunload', function() {
+    try {
+      if (window.VocabGame && VocabGame.score > 0) {
+        Storage.updateGameStats('vocabulary', { score: VocabGame.score, lost: true });
+        Storage.history.addGame('Vocabulary Trainer', VocabGame.score);
+      }
+    } catch(e) {}
+  });
+
+</script>
+</body>
+</html>

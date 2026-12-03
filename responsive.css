@@ -1,0 +1,496 @@
+/* ============================================================
+   BRAIN TRAINER — RESPONSIVE CSS
+   Mobile-first breakpoints, layout adaptations
+   ============================================================ */
+
+/* ============================================================
+   BASE (320px+) — All styles mobile-first
+   ============================================================ */
+
+/* ── Game Grid (Memory) ── */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(6px, 1.5vw, 12px);
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+/* ── Game Cards on Homepage ── */
+.games-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Stats Grid ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+/* ── Benefits Grid ── */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Blog Grid ── */
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Testimonials Grid ── */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Footer Grid ── */
+.footer__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+/* ── Profile Grid ── */
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Settings Sections ── */
+.settings-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Nav ── */
+.nav__links    { display: none; }
+.nav__desktop-cta { display: none; }
+
+/* ── Hero ── */
+.hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-8);
+}
+
+.hero__illustration { order: -1; }
+
+/* ── Game header stats ── */
+.game-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.game-header__score { display: none; }
+
+/* ── Math balloon area ── */
+.balloon-area {
+  width: 100%;
+  height: 60vh;
+  min-height: 400px;
+}
+
+/* ── Attention train area ── */
+.train-area {
+  width: 100%;
+  aspect-ratio: 16/10;
+  min-height: 300px;
+}
+
+/* ── Leaderboard ── */
+.leaderboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+/* ── Trust badges ── */
+.trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* ── Daily challenge card ── */
+.daily-challenges-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+/* ── Why section ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+/* ── Achievement grid ── */
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-4);
+}
+
+/* ── CTA Section ── */
+.cta-section__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-6);
+}
+
+/* ── Vocabulary words ── */
+.vocab-words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+/* ── Game page layout ── */
+.game-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.game-page__area {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ── Profile layout ── */
+.profile-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── Settings layout ── */
+.settings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.settings-sidebar { display: none; }
+
+/* ── Vocabulary antonym cards ── */
+.antonym-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+/* ── Math input area ── */
+.math-answer-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-raised);
+  padding: var(--space-4);
+  background: var(--nav-bg);
+  backdrop-filter: blur(var(--glass-blur));
+  border-top: 1px solid var(--border-base);
+}
+
+/* ============================================================
+   SM — 480px+
+   ============================================================ */
+@media (min-width: 480px) {
+  .games-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .trust-badges { gap: var(--space-4); }
+
+  .achievements-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .daily-challenges-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================================
+   MD — 640px+
+   ============================================================ */
+@media (min-width: 640px) {
+  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .footer__grid { grid-template-columns: repeat(2, 1fr); }
+
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .profile-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .game-header__score { display: flex; }
+
+  .balloon-area {
+    height: 70vh;
+  }
+
+  .hero__inner {
+    gap: var(--space-12);
+  }
+
+  .cta-section__inner {
+    flex-direction: row;
+    text-align: left;
+    justify-content: space-between;
+  }
+}
+
+/* ============================================================
+   LG — 768px+
+   ============================================================ */
+@media (min-width: 768px) {
+  :root { --nav-height: 5rem; }
+
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .why-grid { grid-template-columns: 1fr 1fr; }
+
+  .daily-challenges-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .profile-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+  }
+
+  .settings-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .settings-sidebar { display: flex; flex-direction: column; }
+
+  .leaderboard-grid { grid-template-columns: 1fr 1fr; }
+
+  .math-answer-panel {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+    border-top: none;
+    padding: 0;
+  }
+
+  .memory-grid {
+    gap: clamp(8px, 1.5vw, 14px);
+  }
+
+  .vocab-words {
+    max-width: 600px;
+  }
+
+  .achievements-grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ============================================================
+   XL — 1024px+
+   ============================================================ */
+@media (min-width: 1024px) {
+  .nav__links        { display: flex; }
+  .nav__desktop-cta  { display: flex; }
+  .nav__mobile-toggle { display: none; }
+
+  .games-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .benefits-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .blog-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+
+  .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+
+  .hero__inner {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero__illustration { order: 0; }
+
+  .daily-challenges-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .balloon-area { height: 75vh; }
+
+  .train-area { aspect-ratio: 16/9; }
+
+  .stats-grid { grid-template-columns: repeat(4, 1fr); }
+
+  .why-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+
+  .achievements-grid { grid-template-columns: repeat(5, 1fr); }
+
+  .profile-layout { grid-template-columns: 280px 1fr; }
+}
+
+/* ============================================================
+   2XL — 1280px+
+   ============================================================ */
+@media (min-width: 1280px) {
+  .hero { min-height: calc(100vh - var(--nav-height)); }
+
+  .games-grid { gap: var(--space-8); }
+
+  .blog-grid { gap: var(--space-8); }
+
+  .memory-grid { max-width: 560px; }
+}
+
+/* ============================================================
+   3XL — 1440px+
+   ============================================================ */
+@media (min-width: 1440px) {
+  .container { max-width: var(--container-2xl); }
+}
+
+/* ============================================================
+   4K — 1920px+
+   ============================================================ */
+@media (min-width: 1920px) {
+  :root { font-size: 18px; }
+  .container { max-width: 1680px; }
+}
+
+/* ============================================================
+   TOUCH DEVICES
+   ============================================================ */
+@media (hover: none) and (pointer: coarse) {
+  /* Ensure all interactive elements have min 44px touch target */
+  .btn {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .nav__link { padding: var(--space-3) var(--space-4); }
+
+  .memory-cell {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .vocab-word {
+    min-height: 56px;
+  }
+
+  /* Disable hover effects that don't work on touch */
+  .card--hoverable:hover {
+    transform: none;
+    box-shadow: var(--shadow-md);
+  }
+
+  .btn--primary:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   LANDSCAPE MOBILE
+   ============================================================ */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root { --nav-height: 3.5rem; }
+
+  .hero {
+    min-height: auto;
+    padding-block: var(--space-8);
+  }
+
+  .balloon-area { height: 85vh; }
+
+  .loading-screen__logo { flex-direction: row; }
+}
+
+/* ============================================================
+   PRINT
+   ============================================================ */
+@media print {
+  .nav, .footer, .toast-container, .loading-screen,
+  .btn, .modal-backdrop { display: none !important; }
+
+  body { background: white; color: black; }
+
+  .main-content { padding-top: 0; }
+}
+
+/* ============================================================
+   HIGH CONTRAST
+   ============================================================ */
+@media (prefers-contrast: high) {
+  :root {
+    --border-base:   rgba(255,255,255,0.3);
+    --border-strong: rgba(255,255,255,0.5);
+  }
+
+  [data-theme="light"] {
+    --border-base:   rgba(0,0,0,0.3);
+    --border-strong: rgba(0,0,0,0.5);
+  }
+
+  .btn--primary { box-shadow: none; }
+}
+
+/* ============================================================
+   LARGE TEXT PREFERENCE (set via settings)
+   ============================================================ */
+[data-large-text="true"] {
+  font-size: 1.125rem;
+}
+
+[data-large-text="true"] .nav__link { font-size: var(--text-base); }
+[data-large-text="true"] .badge     { font-size: var(--text-sm); }
+
+/* ============================================================
+   HIGH CONTRAST MODE (set via settings)
+   ============================================================ */
+[data-high-contrast="true"] {
+  --border-base:   rgba(255,255,255,0.35);
+  --border-strong: rgba(255,255,255,0.6);
+  --text-muted:    var(--text-secondary);
+}
+
+[data-high-contrast="true"][data-theme="light"] {
+  --border-base:   rgba(0,0,0,0.3);
+  --border-strong: rgba(0,0,0,0.5);
+}
+
+/* ============================================================
+   REDUCED MOTION (set via settings or OS)
+   ============================================================ */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
